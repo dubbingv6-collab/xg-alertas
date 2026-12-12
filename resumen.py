@@ -1,8 +1,9 @@
+
 """
 resumen.py
 ----------
-FASE 2: Envia a Telegram un resumen rapido con el total de partidos
-seleccionados para vigilancia hoy.
+FASE 2: Envia a Telegram un resumen de los partidos
+de hoy y manana usando la fecha UTC exacta.
 """
 
 import json
@@ -17,40 +18,79 @@ ARCHIVO_PARTIDOS = DATA_DIR / "partidos_hoy.json"
 
 def enviar_resumen():
     if not ARCHIVO_PARTIDOS.exists():
-        enviar_mensaje_telegram("Alertas XG\n\nNo hay partidos seleccionados para hoy.")
+        enviar_mensaje_telegram(
+            "Alertas XG\n\nNo hay partidos seleccionados para hoy."
+        )
         return
 
     try:
-        data = json.loads(ARCHIVO_PARTIDOS.read_text(encoding="utf-8"))
-    except Exception:
-        enviar_mensaje_telegram("Alertas XG\n\nError leyendo partidos del dia.")
+        data = json.loads(
+            ARCHIVO_PARTIDOS.read_text(encoding="utf-8")
+        )
+    except Exception as e:
+        print(f"[resumen] Error leyendo archivo: {e}")
+        enviar_mensaje_telegram(
+            "Alertas XG\n\nError leyendo partidos del dia."
+        )
         return
 
-    fecha = data.get("fecha", "?")
-    partidos = data.get("partidos", [])
-    total = len(partidos)
+    hoy = datetime.datetime.now(
+        datetime.timezone.utc
+    ).date()
 
-    # Contar por liga
-    por_liga = {}
+    manana = hoy + datetime.timedelta(days=1)
+
+    partidos = data.get("partidos", [])
+    partidos_actuales = []
+
     for p in partidos:
+        fecha_str = p.get("fecha_utc", "")
+
+        if not fecha_str:
+            continue
+
+        try:
+            fecha_partido = datetime.datetime.fromisoformat(
+                fecha_str.replace("Z", "+00:00")
+            ).date()
+        except (ValueError, TypeError):
+            continue
+
+        if fecha_partido in (hoy, manana):
+            partidos_actuales.append(p)
+
+    por_liga = {}
+
+    for p in partidos_actuales:
         liga = p.get("liga", "Otra")
         por_liga[liga] = por_liga.get(liga, 0) + 1
 
     lineas = [
         "Alertas XG",
-        f"📊 Resumen del {fecha}",
+        f"📊 Resumen del {hoy.isoformat()}",
         "",
-        f"Total partidos: {total}",
+        f"Total partidos: {len(partidos_actuales)}",
+        "(Hoy y manana, UTC)",
         "",
     ]
 
-    for liga in sorted(por_liga.keys()):
+    for liga in sorted(por_liga):
         lineas.append(f"• {liga}: {por_liga[liga]}")
 
+    if not partidos_actuales:
+        lineas.append("No hay partidos con fecha valida.")
+
     msg = "\n".join(lineas)
+
     enviar_mensaje_telegram(msg)
-    print(f"[resumen] Enviado: {total} partidos de {len(por_liga)} ligas.")
+
+    print(
+        f"[resumen] Enviado: {len(partidos_actuales)} "
+        f"partidos actuales de {len(por_liga)} ligas. "
+        f"Archivo completo: {len(partidos)}"
+    )
 
 
 if __name__ == "__main__":
     enviar_resumen()
+                
