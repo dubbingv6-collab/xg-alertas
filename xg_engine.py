@@ -1,60 +1,60 @@
 """
 xg_engine.py
 ------------
-Motor de alertas basado exclusivamente en xG (Expected Goals).
+Yalnızca xG (Beklenen Gol) tabanlı alarm motoru.
 
-No usa posesion, corners ni z-scores: solo la diferencia de xG, el marcador,
-el favorito real del partido y el contexto (expulsiones, volumen de tiros).
+Topa sahip olma, korner veya z-skor kullanmaz: sadece xG farkı, skor,
+maçın gerçek favorisi ve bağlam (kırmızı kart, şut hacmi) kullanılır.
 
-Las reglas fueron calibradas con un backtest de 199 partidos terminados de
-16 ligas ESPN (2026-10-25 a 2026-11-07). Resultado: ~70% de acierto frente a
-~50% de la version anterior (que alertaba en cualquier empate, con el equipo
-perdiendo o despues del minuto 70).
+Kurallar, 16 ESPN ligindeki 199 bitmiş maçın geriye dönük testiyle
+(2026-10-25 / 2026-11-07) ayarlandı. Sonuç: ~%70 tutma oranı; eski sürüm
+~%50 idi (her beraberlikte, geride olan takım için veya 70. dakikadan
+sonra alarm veriyordu).
 
-Tipos de alerta (los 5 siguen existiendo):
-  1. 🟠 Dominancia xG      — el FAVORITO domina un 0-0 (min 20-49)
-  2. ⏰ Cierre              — el FAVORITO domina un 0-0 en el tramo final (50-60)
-  3. 🔵 Ampliación          — el FAVORITO gana y sigue dominando en xG (20-55)
-  4. 🎯 xG vs Marcador     — el FAVORITO pierde pero domina de forma extrema (20-55)
-  5. 🔴 No favorito domina  — DESACTIVADO: el underdog dominando no tiene edge
+Alarm türleri (5'i de duruyor):
+  1. 🟠 xG Baskısı        — FAVORİ 0-0'da baskın (dk 20-49)
+  2. ⏰ Kapanış            — FAVORİ 0-0'da baskın, son bölüm (50-60)
+  3. 🔵 Genişletme         — FAVORİ önde ve xG'de baskısını sürdürüyor (20-55)
+  4. 🎯 xG - Skor Farkı    — FAVORİ geride ama aşırı baskın
+  5. 🔴 Favori olmayan baskın — KAPALI: underdog baskısında avantaj yok
 
-Evidencia del backtest (ACIERTO = el dominante marca antes del final):
-  - Favorito domina 0-0 .......... 86%  (antes: 63%)
-  - Favorito gana y domina ....... 74%  (antes: 60%)
-  - Favorito domina 0-0 (50-60) .. 71%  (antes: 43%)
-  - Underdog domina .............. 46%  -> desactivado
-  - Equipo perdiendo dominando ... 40%  -> solo si el favorito pierde y diff >= 1.5
-  - Alertas despues del min 70 ... 42%  -> eliminadas
+Test kanıtı (TUTTU = baskın takım maç bitmeden gol atar):
+  - Favori 0-0'da baskın ......... %86  (önce: %63)
+  - Favori önde ve baskın ........ %74  (önce: %60)
+  - Favori 0-0 baskın (50-60) .... %71  (önce: %43)
+  - Underdog baskın .............. %46  -> kapatıldı
+  - Geride olup baskın takım ..... %40  -> sadece favori geride ve fark >= 1.5
+  - 70. dakikadan sonra alarm .... %42  -> kaldırıldı
 """
 
 
-# --- Umbrales (calibrados con backtest, NO tocar sin volver a medir) ---
-UMBRAL_XG_DOMINANCIA = 0.80    # favorito empatando 0-0
-UMBRAL_XG_AMPLIACION = 0.70    # favorito ganando y siguiendo arriba
-UMBRAL_XG_CIERRE = 0.80        # favorito 0-0 en el tramo final
-UMBRAL_XG_REMARCADA = 1.50     # favorito perdiendo pero dominando de forma extrema
-UMBRAL_XG_FUERTE = 0.90        # dominancia fuerte (se salta filtros de confirmacion)
-UMBRAL_XG_RECIENTE = 0.05      # xG diff minimo en los ultimos 15 min
-MINUTOS_MINIMOS_XG = 20        # antes del min 20 el xG es poco significativo
-VENTANA_DEDUPLICACION = 15     # minutos para no repetir alerta del mismo tipo
+# --- Eşikler (geriye dönük testle ayarlandı, yeniden ölçmeden DEĞİŞTİRME) ---
+UMBRAL_XG_DOMINANCIA = 0.80    # favori 0-0
+UMBRAL_XG_AMPLIACION = 0.70    # favori önde ve üstünlüğü sürüyor
+UMBRAL_XG_CIERRE = 0.80        # favori 0-0, son bölüm
+UMBRAL_XG_REMARCADA = 1.50     # favori geride ama aşırı baskın
+UMBRAL_XG_FUERTE = 0.90        # güçlü baskı (doğrulama filtrelerini atlar)
+UMBRAL_XG_RECIENTE = 0.05      # son 15 dakikada minimum xG farkı
+MINUTOS_MINIMOS_XG = 20        # 20. dakikadan önce xG anlamsız
+VENTANA_DEDUPLICACION = 15     # aynı türde alarmı tekrarlamama süresi (dk)
 
-# Limite unico: ninguna alerta despues del minuto 70
+# Tek sınır: 70. dakikadan sonra alarm yok
 LIMITE_ALERTAS = 70
 
-MINUTOS_CIERRE = 50            # ventana de cierre: 50-60
+MINUTOS_CIERRE = 50            # kapanış penceresi: 50-60
 MINUTOS_CIERRE_FIN = 60
-MINIMO_TIROS_PUERTA = 2        # volumen minimo del dominante para alertar
-MINIMO_GRANDES_OCASIONES = 1   # al menos una ocasion clara (xG >= 0.30)
+MINIMO_TIROS_PUERTA = 2        # alarm için baskın takımın minimum isabetli şutu
+MINIMO_GRANDES_OCASIONES = 1   # en az bir net pozisyon (xG >= 0.30)
 
-# El underdog dominando no mostro edge en el backtest (46%). Desactivado por
-# defecto; se puede reactivar con la variable de entorno PERMITIR_NO_FAVORITO=1.
+# Underdog baskısı testte avantaj göstermedi (%46). Varsayılan olarak kapalı;
+# PERMITIR_NO_FAVORITO=1 ortam değişkeniyle açılabilir.
 import os as _os
 
 PERMITIR_NO_FAVORITO = _os.getenv("PERMITIR_NO_FAVORITO", "0").strip() == "1"
 
 
 def _minuto_a_entero(minuto):
-    """Convierte '45'+4'' o '52' o '45+2' a entero."""
+    """'45'+4'' veya '52' veya '45+2' değerini tam sayıya çevirir."""
     if minuto is None:
         return None
     try:
@@ -67,7 +67,7 @@ def _minuto_a_entero(minuto):
 
 
 def calcular_diferencia_xg(xg_home, xg_away):
-    """Devuelve la diferencia de xG (positivo = home dominando)."""
+    """xG farkını döndürür (pozitif = ev sahibi baskın)."""
     try:
         h = float(xg_home or 0)
         a = float(xg_away or 0)
@@ -80,35 +80,35 @@ def evaluar_alertas(xg_home, xg_away, goles_home, goles_away,
                     minuto, favorito_es_local, historial_alertas=None,
                     minuto_inicio=None, xg_reciente=None, contexto=None):
     """
-    Evalua que tipo de alerta corresponde segun el estado actual del partido.
+    Maçın mevcut durumuna göre hangi alarmın uygun olduğunu değerlendirir.
 
-    Parametros:
-      xg_home, xg_away      : xG actual de cada equipo
-      goles_home, goles_away: marcador real
-      minuto                : reloj de ESPN ("67'")
-      favorito_es_local     : True / False / None (desconocido)
-      xg_reciente           : {"home": x, "away": y} de los ultimos 15 min
+    Parametreler:
+      xg_home, xg_away      : her takımın güncel xG'si
+      goles_home, goles_away: gerçek skor
+      minuto                : ESPN saati ("67'")
+      favorito_es_local     : True / False / None (bilinmiyor)
+      xg_reciente           : {"home": x, "away": y} son 15 dakika
       contexto              : {"rojas_home", "rojas_away",
                                "tiros_puerta_home", "tiros_puerta_away",
                                "tiros_totales_home", "tiros_totales_away"}
 
-    Devuelve dict o None.
+    dict veya None döndürür.
     """
     minuto_int = _minuto_a_entero(minuto)
     if minuto_int is None or minuto_int < MINUTOS_MINIMOS_XG:
         return None
 
-    # Limite unico: ninguna alerta despues del minuto 70
+    # Tek sınır: 70. dakikadan sonra alarm yok
     if minuto_int > LIMITE_ALERTAS:
         return None
 
     xg_diff = calcular_diferencia_xg(xg_home, xg_away)
     xg_diff_abs = abs(xg_diff)
-    # Umbral mas bajo de todos: si no llega ni a ampliacion, no hay nada
+    # En düşük eşik: genişletmeye bile ulaşmıyorsa yapacak bir şey yok
     if xg_diff_abs < UMBRAL_XG_AMPLIACION:
         return None
 
-    # Determinar que equipo domina
+    # Hangi takım baskın
     if xg_diff > 0:
         dom, otro = "home", "away"
     else:
@@ -116,27 +116,27 @@ def evaluar_alertas(xg_home, xg_away, goles_home, goles_away,
 
     ctx = contexto or {}
 
-    # --- 1. El dominante no puede jugar con uno menos ---
+    # --- 1. Baskın takım 10 kişi oynayamaz ---
     rojas_dom = ctx.get("rojas_" + dom, 0) or 0
     rojas_riv = ctx.get("rojas_" + otro, 0) or 0
     if rojas_dom > rojas_riv:
         return None
 
-    # --- 2. Volumen minimo de tiros a puerta ---
+    # --- 2. Minimum isabetli şut hacmi ---
     tp_dom = ctx.get("tiros_puerta_" + dom)
     tt_dom = ctx.get("tiros_totales_" + dom)
     if tp_dom is not None and tt_dom and tp_dom < MINIMO_TIROS_PUERTA:
         return None
 
-    # --- 3. Dominio reciente (evita alertas "zombi") ---
-    # Si la diferencia acumulada ya es >= 1.00, no hace falta el filtro.
+    # --- 3. Güncel baskı ("zombi" alarmları engeller) ---
+    # Birikmiş fark zaten >= 1.00 ise bu filtreye gerek yok.
     if xg_diff_abs < 1.00 and xg_reciente:
         rec_dom = float(xg_reciente.get(dom) or 0)
         rec_riv = float(xg_reciente.get(otro) or 0)
         if (rec_dom - rec_riv) < UMBRAL_XG_RECIENTE:
             return None
 
-    # --- 4. Ocasiones claras (solo si el play-by-play las trae) ---
+    # --- 4. Net pozisyonlar (sadece play-by-play getiriyorsa) ---
     grandes = None
     if ctx.get("grandes_home") is not None or ctx.get("grandes_away") is not None:
         grandes = {
@@ -147,7 +147,7 @@ def evaluar_alertas(xg_home, xg_away, goles_home, goles_away,
         if (grandes.get(dom) or 0) < MINIMO_GRANDES_OCASIONES:
             return None
 
-    # --- 5. Estado del marcador ---
+    # --- 5. Skor durumu ---
     if dom == "home":
         va_ganando = goles_home > goles_away
         va_perdiendo = goles_home < goles_away
@@ -159,9 +159,9 @@ def evaluar_alertas(xg_home, xg_away, goles_home, goles_away,
 
     cero_cero = (goles_home == 0 and goles_away == 0)
 
-    # --- 6. Favorito real ---
+    # --- 6. Gerçek favori ---
     if favorito_es_local is None:
-        # Sin cuotas no se distingue favorito de underdog: mejor no alertar.
+        # Oran yoksa favori ile underdog ayırt edilemez: alarm vermemek daha iyi.
         return None
     dom_es_favorito = (dom == "home" and bool(favorito_es_local)) or \
                       (dom == "away" and not bool(favorito_es_local))
@@ -171,64 +171,64 @@ def evaluar_alertas(xg_home, xg_away, goles_home, goles_away,
         "grandes": grandes,
     }
 
-    # --- ⏰ CIERRE: favorito domina un 0-0 en el tramo final (50-60) ---
+    # --- ⏰ KAPANIŞ: favori 0-0'da baskın, son bölüm (50-60) ---
     if (cero_cero and dom_es_favorito
             and MINUTOS_CIERRE <= minuto_int <= MINUTOS_CIERRE_FIN
             and xg_diff_abs >= UMBRAL_XG_CIERRE):
         return _construir_alerta(
             tipo="cierre",
             emoji="⏰",
-            texto="Última ventana de gol",
+            texto="Son gol fırsatı",
             xg_home=xg_home, xg_away=xg_away,
             goles_home=goles_home, goles_away=goles_away,
             minuto=minuto, xg_diff=xg_diff, extras=extras
         )
 
-    # --- 🟠 DOMINANCIA: favorito domina un 0-0 (20-49) ---
+    # --- 🟠 BASKI: favori 0-0'da baskın (20-49) ---
     if (cero_cero and dom_es_favorito
             and minuto_int < MINUTOS_CIERRE
             and xg_diff_abs >= UMBRAL_XG_DOMINANCIA):
         return _construir_alerta(
             tipo="dominancia_xg",
             emoji="🟠",
-            texto="El favorito domina 0-0",
+            texto="Favori 0-0'da baskın",
             xg_home=xg_home, xg_away=xg_away,
             goles_home=goles_home, goles_away=goles_away,
             minuto=minuto, xg_diff=xg_diff, extras=extras
         )
 
-    # --- 🔵 AMPLIACION: favorito gana y sigue dominando (20-55) ---
+    # --- 🔵 GENİŞLETME: favori önde ve baskısını sürdürüyor (20-55) ---
     if (va_ganando and dom_es_favorito and minuto_int <= 55
             and xg_diff_abs >= UMBRAL_XG_AMPLIACION):
         return _construir_alerta(
             tipo="ampliacion",
             emoji="🔵",
-            texto="El favorito sigue atacando",
+            texto="Favori hücumda ısrarcı",
             xg_home=xg_home, xg_away=xg_away,
             goles_home=goles_home, goles_away=goles_away,
             minuto=minuto, xg_diff=xg_diff, extras=extras
         )
 
-    # --- 🎯 XG VS MARCADOR: favorito pierde pero domina de forma extrema ---
+    # --- 🎯 XG - SKOR FARKI: favori geride ama aşırı baskın ---
     if (va_perdiendo and dom_es_favorito and minuto_int <= 55
             and xg_diff_abs >= UMBRAL_XG_REMARCADA):
         return _construir_alerta(
             tipo="xg_vs_marcador",
             emoji="🎯",
-            texto="Remontada en marcha",
+            texto="Geri dönüş geliyor",
             xg_home=xg_home, xg_away=xg_away,
             goles_home=goles_home, goles_away=goles_away,
             minuto=minuto, xg_diff=xg_diff, extras=extras
         )
 
-    # --- 🔴 NO FAVORITO: desactivado por defecto (sin edge en el backtest) ---
+    # --- 🔴 FAVORİ OLMAYAN: varsayılan kapalı (testte avantaj yok) ---
     if (PERMITIR_NO_FAVORITO and not dom_es_favorito
             and cero_cero and minuto_int <= 55
             and xg_diff_abs >= 1.00):
         return _construir_alerta(
             tipo="no_fav_domina",
             emoji="🔴",
-            texto="Posible gol del no favorito",
+            texto="Favori olmayan gol atabilir",
             xg_home=xg_home, xg_away=xg_away,
             goles_home=goles_home, goles_away=goles_away,
             minuto=minuto, xg_diff=xg_diff, extras=extras
@@ -239,28 +239,28 @@ def evaluar_alertas(xg_home, xg_away, goles_home, goles_away,
 
 def _construir_alerta(tipo, emoji, texto, xg_home, xg_away,
                       goles_home, goles_away, minuto, xg_diff, extras=None):
-    """Construye el dict de alerta con el mensaje formateado."""
+    """Biçimlendirilmiş mesajla alarm sözlüğünü oluşturur."""
     extras = extras or {}
     diff_display = f"+{xg_diff:.2f}" if xg_diff > 0 else f"{xg_diff:.2f}"
 
     lineas = [
-        "Alertas XG",
-        f"{emoji} {texto} — min {minuto}",
+        "XG Alarmları",
+        f"{emoji} {texto} — dk {minuto}",
         "",
-        f"<b>▸ xG: {xg_home:.2f} vs {xg_away:.2f} (diff: {diff_display})</b>",
+        f"<b>▸ xG: {xg_home:.2f} vs {xg_away:.2f} (fark: {diff_display})</b>",
     ]
 
     reciente = extras.get("xg_reciente") or {}
     rh = float(reciente.get("home") or 0)
     ra = float(reciente.get("away") or 0)
     if rh > 0 or ra > 0:
-        lineas.append(f"▸ Últimos 15': {rh:.2f} vs {ra:.2f}")
+        lineas.append(f"▸ Son 15 dk: {rh:.2f} vs {ra:.2f}")
 
     grandes = extras.get("grandes") or {}
     gh = grandes.get("home", 0)
     ga = grandes.get("away", 0)
     if gh or ga:
-        lineas.append(f"▸ Grandes ocasiones: {gh} vs {ga}")
+        lineas.append(f"▸ Net pozisyonlar: {gh} vs {ga}")
 
     return {
         "tipo": tipo,
@@ -273,7 +273,7 @@ def _construir_alerta(tipo, emoji, texto, xg_home, xg_away,
 
 
 def calcular_zona_xg(xg_diff):
-    """Clasifica la diferencia de xG en una zona."""
+    """xG farkını bir bölgeye sınıflandırır."""
     diff = abs(xg_diff)
     if diff >= UMBRAL_XG_FUERTE:
         return "dominancia_fuerte"
@@ -286,21 +286,21 @@ def calcular_zona_xg(xg_diff):
 
 
 def descripcion_xg(xg_home, xg_away, goles_home, goles_away):
-    """Descripcion corta del estado de xG para el resumen."""
+    """Özet için xG durumunun kısa açıklaması."""
     diff = calcular_diferencia_xg(xg_home, xg_away)
     zona = calcular_zona_xg(diff)
 
     luck = ""
     if goles_home is not None and goles_away is not None:
         if diff > 0.5 and goles_home <= goles_away:
-            luck = " (suerte favorable al visitante)"
+            luck = " (şans deplasman lehine)"
         elif diff < -0.5 and goles_away <= goles_home:
-            luck = " (suerte favorable al local)"
+            luck = " (şans ev sahibi lehine)"
 
     mapa = {
-        "dominancia_fuerte": "Dominancia clara",
-        "dominancia": "Un equipo domina",
-        "leve_ventaja": "Leve ventaja",
-        "parejo": "Partido parejo",
+        "dominancia_fuerte": "Net baskı",
+        "dominancia": "Bir takım baskın",
+        "leve_ventaja": "Hafif üstünlük",
+        "parejo": "Dengeli maç",
     }
     return f"{mapa[zona]}{luck}"
