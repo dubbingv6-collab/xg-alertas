@@ -1,10 +1,9 @@
 """
 telegram_utils.py
 ------------------
-SIN CAMBIOS por la migracion a ESPN. Envio de mensajes a Telegram con
-un bot propio (gratis). Divide mensajes largos respetando el limite de
-4096 caracteres de Telegram, y reporta el detalle exacto si un envio
-falla.
+ESPN'ye geçişle DEĞİŞMEDİ. Kendi botunla (ücretsiz) Telegram'a mesaj
+gönderir. Uzun mesajları Telegram'ın 4096 karakter sınırına uygun
+şekilde böler ve gönderim başarısız olursa tam ayrıntıyı bildirir.
 """
 
 import os
@@ -51,7 +50,7 @@ def _dividir_mensaje(texto, limite=LIMITE_EFECTIVO):
 
 def _enviar_una_parte(texto, reply_markup=None):
     if not TOKEN or not CHAT_ID:
-        print("[AVISO] Falta TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID. No se envio el mensaje:")
+        print("[UYARI] TELEGRAM_BOT_TOKEN veya TELEGRAM_CHAT_ID eksik. Mesaj gönderilmedi:")
         print(texto)
         return False
 
@@ -62,30 +61,30 @@ def _enviar_una_parte(texto, reply_markup=None):
     try:
         r = requests.post(url, json=payload, timeout=15)
         if not r.ok:
-            print(f"[ERROR] Telegram respondio {r.status_code}: {r.text}")
+            print(f"[HATA] Telegram {r.status_code} yanıtı verdi: {r.text}")
         r.raise_for_status()
         return True
     except requests.exceptions.HTTPError as e:
-        print(f"[ERROR] No se pudo enviar el mensaje de Telegram: {e}")
+        print(f"[HATA] Telegram mesajı gönderilemedi: {e}")
         return False
     except Exception as e:
-        print(f"[ERROR] No se pudo enviar el mensaje de Telegram: {e}")
+        print(f"[HATA] Telegram mesajı gönderilemedi: {e}")
         return False
 
 
-NOMBRE_PROYECTO = "Alertas Excel"  # antes "Alertas ESPN" -- renombrado a pedido explicito, agosto 2026
+NOMBRE_PROYECTO = "Alertas Excel"  # önceden "Alertas ESPN" -- açık talep üzerine yeniden adlandırıldı, Ağustos 2026
 
 
 def enviar_mensaje_telegram(texto, reply_markup=None):
     texto_con_encabezado = f"{texto}"
     partes = _dividir_mensaje(texto_con_encabezado)
     if len(partes) > 1:
-        print(f"[INFO] Mensaje de {len(texto_con_encabezado)} caracteres supera el limite de Telegram, "
-              f"se divide en {len(partes)} partes.")
+        print(f"[BİLGİ] {len(texto_con_encabezado)} karakterlik mesaj Telegram sınırını aşıyor, "
+              f"{len(partes)} parçaya bölünüyor.")
 
     exito_total = True
     for i, parte in enumerate(partes, start=1):
-        prefijo = f"(parte {i}/{len(partes)})\n" if len(partes) > 1 else ""
+        prefijo = f"(parça {i}/{len(partes)})\n" if len(partes) > 1 else ""
         markup = reply_markup if i == len(partes) else None
         if not _enviar_una_parte(prefijo + parte, reply_markup=markup):
             exito_total = False
