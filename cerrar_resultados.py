@@ -1,7 +1,7 @@
 """
 cerrar_resultados.py
 ---------------------
-FASE 4 — Obtiene resultados finales, audita alertas y archiva el dia.
+FASE 4 — Final sonuçlarını alır, alarmları denetler ve günü arşivler.
 """
 
 import json
@@ -23,14 +23,14 @@ VENTANA_ACIERTO_MINUTOS = 15
 
 def calcular_acierto(alerta, goles_local, goles_visitante):
     """
-    Determina si una alerta fue acertada.
+    Bir alarmın tutup tutmadığını belirler.
 
-    Criterio (mismo que usa el monitor en vivo): el equipo que dominaba en xG
-    debia marcar despues del envio de la alerta.
+    Ölçüt (canlı takipteki ile aynı): xG'de baskın olan takımın,
+    alarm gönderildikten sonra gol atması gerekiyordu.
 
-    Si el monitor ya la resolvio en vivo, se respeta ese resultado: el primer
-    gol despues de la alerta decide (evita que el Excel contradiga el mensaje
-    de ACIERTO/FALLO que ya recibio el usuario).
+    Canlı takip alarmı zaten sonuçlandırdıysa o sonuç korunur:
+    alarmdan sonraki ilk gol belirleyicidir (Excel'in, kullanıcının
+    aldığı TUTTU/TUTMADI mesajıyla çelişmesini önler).
     """
     resultado = alerta.get("resultado")
     if resultado == "acierto":
@@ -53,7 +53,7 @@ def calcular_acierto(alerta, goles_local, goles_visitante):
 
 
 def _guardar_historial_dia(fecha, partidos):
-    """Guarda el historial del dia en un archivo JSON."""
+    """Günün geçmişini bir JSON dosyasına kaydeder."""
     DIR_HISTORIAL_DIAS.mkdir(parents=True, exist_ok=True)
     archivo = DIR_HISTORIAL_DIAS / f"{fecha}.json"
 
@@ -63,7 +63,7 @@ def _guardar_historial_dia(fecha, partidos):
         xg_final_home = None
         xg_final_away = None
 
-        # Obtener xG final de los snapshots
+        # Final xG değerini snapshot'lardan al
         snapshots = p.get("snapshots", [])
         if snapshots:
             ultimo = snapshots[-1]
@@ -87,7 +87,7 @@ def _guardar_historial_dia(fecha, partidos):
         }
         registros.append(registro)
 
-    # Guardar (append si ya existe)
+    # Kaydet (dosya varsa sonuna ekle)
     existentes = []
     if archivo.exists():
         try:
@@ -97,15 +97,15 @@ def _guardar_historial_dia(fecha, partidos):
 
     existentes.extend(registros)
     archivo.write_text(json.dumps(existentes, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[cierre] Historial guardado: {archivo}")
+    print(f"[kapanış] Geçmiş kaydedildi: {archivo}")
 
 
 def _actualizar_excel(fecha, partidos):
-    """Actualiza el archivo Excel con resultados y aciertos."""
+    """Excel dosyasını sonuçlar ve tutan alarmlarla günceller."""
     try:
         from openpyxl import Workbook, load_workbook
     except ImportError:
-        print("[cierre] openpyxl no instalado, saltando Excel.")
+        print("[kapanış] openpyxl kurulu değil, Excel atlanıyor.")
         return
 
     DATA_DIR.mkdir(exist_ok=True)
@@ -115,14 +115,14 @@ def _actualizar_excel(fecha, partidos):
     else:
         wb = Workbook()
 
-    # Hoja de resultados
+    # Sonuçlar sayfası (sayfa adı aynı kalmalı, dosya onu arıyor)
     if "Resultados" in wb.sheetnames:
         ws = wb["Resultados"]
     else:
         ws = wb.active
         ws.title = "Resultados"
-        ws.append(["Fecha", "Liga", "Local", "Visitante", "Goles", "xG Local", "xG Visitante",
-                    "Favorito", "Alertas", "Aciertos"])
+        ws.append(["Tarih", "Lig", "Ev Sahibi", "Deplasman", "Skor", "xG Ev", "xG Deplasman",
+                    "Favori", "Alarmlar", "Tutanlar"])
 
     for p in partidos:
         resultado = p.get("resultado_final", {})
@@ -144,12 +144,12 @@ def _actualizar_excel(fecha, partidos):
             p.get("favorito", ""), total_alertas, aciertos,
         ])
 
-    # Hoja de resumen diario
+    # Günlük özet sayfası (sayfa adı aynı kalmalı)
     if "Resumen" in wb.sheetnames:
         ws_res = wb["Resumen"]
     else:
         ws_res = wb.create_sheet("Resumen")
-        ws_res.append(["Fecha", "Partidos", "Total Alertas", "Aciertos", "% Acierto"])
+        ws_res.append(["Tarih", "Maçlar", "Toplam Alarm", "Tutanlar", "Tutma %"])
 
     total_alertas_dia = sum(len(p.get("alertas_enviadas", [])) for p in partidos)
     aciertos_dia = sum(
@@ -163,19 +163,19 @@ def _actualizar_excel(fecha, partidos):
 
     try:
         wb.save(ARCHIVO_EXCEL)
-        print(f"[cierre] Excel actualizado: {ARCHIVO_EXCEL}")
+        print(f"[kapanış] Excel güncellendi: {ARCHIVO_EXCEL}")
     except Exception as e:
-        print(f"[cierre] Error guardando Excel: {e}")
+        print(f"[kapanış] Excel kaydedilirken hata: {e}")
 
 
 def cerrar():
-    """Ejecuta la Fase 4: cierre del dia."""
+    """Faz 4'ü çalıştırır: günün kapanışı."""
     if ya_se_hizo("cierre"):
-        print("[cierre] Ya se ejecuto el cierre de hoy.")
+        print("[kapanış] Bugünün kapanışı zaten yapıldı.")
         return
 
     if not ARCHIVO_PARTIDOS.exists():
-        print("[cierre] No existe partidos_hoy.json.")
+        print("[kapanış] partidos_hoy.json bulunamadı.")
         return
 
     data = json.loads(ARCHIVO_PARTIDOS.read_text(encoding="utf-8"))
@@ -183,10 +183,10 @@ def cerrar():
     fecha = data.get("fecha", datetime.date.today().isoformat())
 
     if not partidos:
-        print("[cierre] No hay partidos para cerrar.")
+        print("[kapanış] Kapatılacak maç yok.")
         return
 
-    print(f"[cierre] Cerrando {len(partidos)} partido(s) del {fecha}...")
+    print(f"[kapanış] {fecha} tarihli {len(partidos)} maç kapatılıyor...")
 
     for p in partidos:
         match_id = p["fixture_id"]
@@ -201,7 +201,7 @@ def cerrar():
                 "goles_away": resultado["goles_away"],
             }
 
-            # Auditar cada alerta
+            # Her alarmı denetle
             goles_h = resultado["goles_home"]
             goles_a = resultado["goles_away"]
 
@@ -209,8 +209,8 @@ def cerrar():
                 acierto = calcular_acierto(alerta, goles_h, goles_a)
                 alerta["acierto"] = acierto
 
-                # Si el monitor no la resolvio en vivo, cerrarla ahora y
-                # dejarla en el log persistente.
+                # Canlı takip sonuçlandırmadıysa şimdi kapat ve
+                # kalıcı kayda yaz.
                 if not alerta.get("resuelta") and acierto is not None:
                     alerta["resuelta"] = True
                     alerta["resultado"] = "acierto" if acierto else "fallo_sin_gol"
@@ -221,21 +221,21 @@ def cerrar():
                     except Exception as e:
                         print(f"  [!] alertas_log: {e}")
 
-            print(f"  OK: {local} {goles_h} - {goles_a} {visitante}")
+            print(f"  TAMAM: {local} {goles_h} - {goles_a} {visitante}")
         else:
-            print(f"  ?: {local} vs {visitante} — resultado no disponible")
+            print(f"  ?: {local} vs {visitante} — sonuç alınamadı")
 
-    # Guardar historial
+    # Geçmişi kaydet
     _guardar_historial_dia(fecha, partidos)
 
-    # Actualizar Excel
+    # Excel'i güncelle
     _actualizar_excel(fecha, partidos)
 
-    # Guardar datos actualizados
+    # Güncel veriyi kaydet
     ARCHIVO_PARTIDOS.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
     marcar_hecho("cierre")
-    print(f"[cierre] Cierre completado para {fecha}.")
+    print(f"[kapanış] {fecha} için kapanış tamamlandı.")
 
 
 if __name__ == "__main__":
