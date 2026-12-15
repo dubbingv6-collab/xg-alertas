@@ -1,153 +1,135 @@
 # xg-alertas
 
-Alertas de dominancia por xG en vivo desde **ESPN**. Sistema automatizado que
-monitorea partidos de 16 ligas y avisa por Telegram cuando el **favorito** está
-a punto de marcar.
+ESPN'den canlı xG verisiyle baskı alarmları. 16 ligdeki maçları izleyen ve favori takım gol atmak üzereyken Telegram'dan haber veren otomatik bir sistem.
 
-Las reglas están calibradas con un backtest de **199 partidos terminados**
-(`python backtest.py`). Tasa de acierto actual: **78%** (antes: 56%).
+Kurallar, 199 bitmiş maçlık bir geriye dönük testle (`python backtest.py`) ayarlandı. Güncel tutma oranı: **%78** (önceki: %56).
 
-## Las 5 fases
+## 5 Aşama
 
-| Fase | Cuándo | Qué hace |
-|------|--------|----------|
-| 1. Selección | 04:00 | Busca fixtures del día en ESPN |
-| 2. Resumen | 07:00 | Envía lista de partidos del día por Telegram |
-| 3. Vigilancia | 09:00-20:00 | Cada 5-15 min: obtiene xG + stats, evalúa alertas |
-| 4. Cierre | 23:30 | Obtiene resultados, audita alertas, archiva día |
-| Reporte | 06:00 (día+1) | Estadísticas de acierto por tipo de alerta |
+| Aşama | Ne zaman | Ne yapar |
+|---|---|---|
+| 1. Seçim | 04:00 | ESPN'den günün fikstürünü çeker |
+| 2. Özet | 07:00 | Günün maç listesini Telegram'a gönderir |
+| 3. Takip | 09:00-20:00 | Her 5-15 dk'da xG ve istatistikleri alır, alarmları değerlendirir |
+| 4. Kapanış | 23:30 | Sonuçları alır, alarmları denetler, günü arşivler |
+| Rapor | 06:00 (ertesi gün) | Alarm türüne göre tutma istatistikleri |
 
-## Tipos de alerta
+(Saatler Ekvador saatidir.)
 
-| Emoji | Tipo | Cuándo | Acierto medido |
-|-------|------|--------|----------------|
-| 🟠 | Dominancia xG | El **favorito** domina un **0-0**, min 20-49, diff ≥ 0.80 | 88% |
-| ⏰ | Cierre | El **favorito** domina un **0-0**, min 50-60, diff ≥ 0.80 | 67% |
-| 🔵 | Ampliación | El **favorito gana** y sigue dominando, min 20-55, diff ≥ 0.70 | 77% |
-| 🎯 | xG vs Marcador | El **favorito pierde** pero domina de forma extrema (diff ≥ 1.50) | 100%* |
-| 🔴 | No favorito domina | El underdog domina | **desactivado** |
+## Alarm Türleri
 
-\* Solo 2 casos en el backtest: se mantiene por ser una señal extrema, pero es
-rara.
+| Emoji | Tür | Ne zaman | Ölçülen tutma |
+|---|---|---|---|
+| 🟠 | xG Baskısı | Favori 0-0'da baskın, dk 20-49, fark ≥ 0.80 | %88 |
+| ⏰ | Kapanış | Favori 0-0'da baskın, dk 50-60, fark ≥ 0.80 | %67 |
+| 🔵 | Genişletme | Favori önde ve baskısını sürdürüyor, dk 20-55, fark ≥ 0.70 | %77 |
+| 🎯 | xG - Skor Farkı | Favori geride ama aşırı baskın (fark ≥ 1.50) | %100* |
+| 🔴 | Favori olmayan baskın | Underdog baskın | kapalı |
 
-**Ninguna alerta se envía después del minuto 70.**
+\* Testte sadece 2 vaka: çok nadir ama aşırı güçlü bir sinyal olduğu için tutuluyor.
 
-### Por qué el 🔴 está desactivado
+70. dakikadan sonra hiçbir alarm gönderilmez.
 
-En el backtest, cuando el *underdog* domina en xG, marca después solo el **46%**
-de las veces (peor que una moneda). El mercado ya lo considera peor equipo y la
-"dominancia" suele ser ruido de muestra pequeña. Se puede reactivar con la
-variable de entorno `PERMITIR_NO_FAVORITO=1`, pero no se recomienda.
+## 🔴 Neden Kapalı?
 
-### Por qué solo 0-0 y no 1-1
+Testte underdog xG'de baskın olduğunda daha sonra gol atma oranı sadece %46 çıktı (yazı tura'dan kötü). Piyasa onu zaten daha zayıf takım olarak görüyor ve "baskı" çoğunlukla küçük örneklem gürültüsü. `PERMITIR_NO_FAVORITO=1` ortam değişkeniyle açılabilir ama önerilmez.
 
-Con 0-0 el equipo dominante marca después el **76%** de las veces. Con 1-1 baja
-al **57%** (y al 37% en el conjunto de prueba): en un partido ya abierto, ambos
-equipos han demostrado que pueden marcar y la ventaja de xG se diluye.
+## Neden Sadece 0-0, 1-1 Değil?
 
-## Cómo se calcula el xG
+0-0'da baskın takım sonradan %76 oranında gol atıyor. 1-1'de bu oran %57'ye düşüyor (test kümesinde %37): zaten açılmış bir maçta iki takım da gol atabileceğini göstermiş oluyor ve xG üstünlüğü etkisini kaybediyor.
 
-ESPN no publica xG, pero sí las coordenadas de cada tiro en el play-by-play.
-El sistema aplica un modelo logístico de distancia y ángulo al arco:
+## xG Nasıl Hesaplanır
+
+ESPN xG yayınlamaz ama play-by-play içinde her şutun koordinatları vardır. Sistem, kaleye olan mesafe ve açıya dayalı bir lojistik model uygular:
 
 ```
-xG = sigmoid(-1.85 - 0.08·distancia_m + 2.40·ángulo_rad)
+xG = sigmoid(-1.85 - 0.08·mesafe_m + 2.40·açı_rad)
 ```
 
-- Cabezazos: ×0.65
-- Penales: 0.78
-- Si el play-by-play está incompleto (<60% de los tiros del boxscore) se usa
-  una estimación por volumen (SOT/off-target/bloqueados) para ambos equipos.
+- Kafa vuruşları: ×0.65
+- Penaltılar: 0.78
+- Play-by-play eksikse (boxscore şutlarının %60'ından azı), her iki takım için hacme dayalı tahmin kullanılır (isabetli / isabetsiz / engellenen şutlar).
 
-## Filtros anti-falsos positivos
+## Yanlış Alarm Filtreleri
 
-- **Solo el favorito**: las alertas se emiten cuando domina el equipo favorito
-  según las cuotas de ESPN. Se usa el flag `favorite` cuando existe y, si la liga
-  solo publica el moneyline (Ecuador, Colombia, etc.), la cuota más baja. Si no
-  hay cuotas, no se alerta.
-- **Solo 0-0** para dominancia y cierre.
-- **Dominio reciente**: el diff de los últimos 15 min debe ser ≥ 0.05, salvo
-  que el diff acumulado sea ≥ 1.00.
-- **Ocasiones claras**: al menos 1 ocasión con xG ≥ 0.30, salvo diff ≥ 1.00.
-- **Contexto**: se descarta si el dominante juega con un expulsado o no acumula
-  al menos 2 tiros a puerta.
-- **Confirmación**: una señal marginal debe repetirse en dos lecturas seguidas.
-- **Anti-repetición**: mínimo 6 min entre alertas del mismo partido y 15 min
-  para el mismo tipo, salvo que el xG crezca ≥ 0.30.
+- **Sadece favori:** Alarmlar yalnızca ESPN oranlarına göre favori olan takım baskın olduğunda verilir. `favorite` bayrağı varsa o kullanılır; lig sadece moneyline yayınlıyorsa (Ekvador, Kolombiya vb.) en düşük oran kullanılır. Oran yoksa alarm verilmez.
+- **Baskı ve kapanış için sadece 0-0.**
+- **Güncel baskı:** Son 15 dakikadaki xG farkı ≥ 0.05 olmalı, birikmiş fark ≥ 1.00 ise bu şart aranmaz.
+- **Net pozisyonlar:** En az 1 pozisyon xG ≥ 0.30 olmalı, fark ≥ 1.00 ise aranmaz.
+- **Bağlam:** Baskın takım 10 kişi oynuyorsa veya en az 2 isabetli şutu yoksa elenir.
+- **Doğrulama:** Zayıf bir sinyal art arda iki okumada tekrarlanmalı.
+- **Tekrar önleme:** Aynı maçta alarmlar arasında en az 6 dk, aynı türde 15 dk; xG farkı ≥ 0.30 artarsa istisna.
 
-## Seguimiento de acierto
+## Tutma Takibi
 
-Cada alerta guarda el equipo dominante y el marcador al momento del envío.
-Después:
+Her alarm, baskın takımı ve gönderim anındaki skoru kaydeder. Sonra:
 
-- ✅ **ACIERTO** si el dominante marca.
-- ❌ **FALLO** si marca el rival primero o el partido termina sin gol del
-  dominante.
+- ✅ **TUTTU:** Baskın takım gol atarsa.
+- ❌ **TUTMADI:** Rakip önce gol atarsa veya maç baskın takımın golü olmadan biterse.
 
-Todo se guarda en `data/alertas_log.jsonl` (append-only), que **sobrevive a los
-reinicios de la Fase 1**. Para ver el acumulado:
+Her şey `data/alertas_log.jsonl` dosyasına (sadece ekleme) kaydedilir ve Faz 1'in yeniden başlamalarından etkilenmez. Toplamı görmek için:
 
-```bash
+```
 python alertas_log.py
 ```
 
-## Backtest
-
-```bash
-python backtest.py               # mide el motor con la cache local
-python backtest.py --recolectar  # vuelve a descargar partidos de ESPN
-```
-
-Resultado con 199 partidos (validación train/test):
+## Geriye Dönük Test
 
 ```
-TRAIN    56 alertas (0.57/p)  ACIERTO 80.4%
-TEST     68 alertas (0.68/p)  ACIERTO 76.5%
-TODO    124 alertas (0.62/p)  ACIERTO 78.2%
+python backtest.py               # motoru yerel önbellekle ölçer
+python backtest.py --recolectar  # ESPN'den maçları yeniden indirir
 ```
 
-La versión anterior hacía 517 alertas (2.60/partido) con 55.9% de acierto.
-
-## Estructura
+199 maçla sonuç (eğitim/test doğrulaması):
 
 ```
-xg_engine.py            -> motor de alertas basado en xG
-fetch_data.py           -> fixtures, xG por coordenadas, stats, cuotas
-seleccionar_partidos.py -> Fase 1: fixtures del día (preserva historial)
-resumen.py              -> Fase 2: resumen pre-partido
-monitor.py              -> Fase 3: vigilancia en vivo + alertas + ACIERTO/FALLO
-cerrar_resultados.py    -> Fase 4: resultados + auditoría
-reporte_diario.py       -> Reporte de las 6am
-alertas_log.py          -> log persistente de alertas y resoluciones
-backtest.py             -> medición de acierto sobre partidos terminados
-telegram_utils.py       -> envío de mensajes Telegram
-estado_diario.py        -> control de "ya se hizo hoy"
+EĞİTİM   56 alarm (0.57/maç)  TUTMA %80.4
+TEST     68 alarm (0.68/maç)  TUTMA %76.5
+TÜMÜ    124 alarm (0.62/maç)  TUTMA %78.2
 ```
 
-## Configuración
+Önceki sürüm 517 alarm (maç başına 2.60) üretiyor ve %55.9 tutturuyordu.
 
-Umbrales en `xg_engine.py`:
+## Yapı
 
-- `UMBRAL_XG_DOMINANCIA = 0.80` — favorito empatando 0-0
-- `UMBRAL_XG_AMPLIACION = 0.70` — favorito ganando
-- `UMBRAL_XG_CIERRE = 0.80` — favorito 0-0 en tramo final
-- `UMBRAL_XG_REMARCADA = 1.50` — favorito perdiendo pero dominando mucho
-- `UMBRAL_XG_FUERTE = 0.90` — dominancia fuerte (se salta confirmación)
-- `UMBRAL_XG_RECIENTE = 0.05` — xG diff mínimo en los últimos 15 min
-- `LIMITE_ALERTAS = 70` — minuto máximo para cualquier alerta
-- `VENTANA_DEDUPLICACION = 15` — minutos para no repetir el mismo tipo
+```
+xg_engine.py            -> xG tabanlı alarm motoru
+fetch_data.py           -> fikstürler, koordinatlardan xG, istatistikler, oranlar
+seleccionar_partidos.py -> Faz 1: günün fikstürü (geçmişi korur)
+resumen.py              -> Faz 2: maç öncesi özet
+monitor.py              -> Faz 3: canlı takip + alarmlar + TUTTU/TUTMADI
+cerrar_resultados.py    -> Faz 4: sonuçlar + denetim
+reporte_diario.py       -> sabah 6 raporu
+alertas_log.py          -> alarmların ve sonuçlarının kalıcı kaydı
+backtest.py             -> bitmiş maçlarda tutma ölçümü
+telegram_utils.py       -> Telegram mesaj gönderimi
+estado_diario.py        -> "bugün yapıldı mı" kontrolü
+```
 
-Ligas en `fetch_data.py` → `LIGAS_ESPN`.
+## Yapılandırma
 
-## Requisitos
+`xg_engine.py` içindeki eşikler:
+
+- `UMBRAL_XG_DOMINANCIA = 0.80`: favori 0-0
+- `UMBRAL_XG_AMPLIACION = 0.70`: favori önde
+- `UMBRAL_XG_CIERRE = 0.80`: favori 0-0, son bölüm
+- `UMBRAL_XG_REMARCADA = 1.50`: favori geride ama çok baskın
+- `UMBRAL_XG_FUERTE = 0.90`: güçlü baskı (doğrulamayı atlar)
+- `UMBRAL_XG_RECIENTE = 0.05`: son 15 dk'da minimum xG farkı
+- `LIMITE_ALERTAS = 70`: herhangi bir alarm için son dakika
+- `VENTANA_DEDUPLICACION = 15`: aynı türü tekrarlamama süresi (dk)
+
+Ligler `fetch_data.py` içinde `LIGAS_ESPN` listesindedir.
+
+## Gereksinimler
 
 - Python 3.12+
 - `requests>=2.31.0`
 - `openpyxl>=3.1.0`
 
-## Secrets de GitHub Actions
+## GitHub Actions Secret'ları
 
-| Nombre | Valor |
-|--------|-------|
-| `TELEGRAM_BOT_TOKEN` | Token de tu bot (@BotFather) |
-| `TELEGRAM_CHAT_ID` | Tu chat ID |
+| Ad | Değer |
+|---|---|
+| `TELEGRAM_BOT_TOKEN` | Botunun token'ı (@BotFather) |
+| `TELEGRAM_CHAT_ID` | Senin chat ID'n |
