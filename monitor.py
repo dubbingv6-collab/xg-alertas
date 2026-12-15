@@ -1,10 +1,9 @@
-
 """
 monitor.py
 ----------
-FASE 3 — Vigilancia en vivo de partidos seleccionados.
+FASE 3 — Seçilen maçların canlı takibi.
 
-Todo via ESPN: fixtures, xG, stats, marcador.
+Her şey ESPN üzerinden: fikstür, xG, istatistikler, skor.
 """
 
 import json
@@ -53,7 +52,7 @@ def _guardar(data):
 
 
 def _minuto_a_int(minuto):
-    """Convierte '45'+4' o '52' a entero limpio."""
+    """'45'+4' veya '52' gibi değerleri temiz bir tam sayıya çevirir."""
     import re
     try:
         limpio = re.sub(r"[^0-9+]", "", str(minuto))
@@ -64,7 +63,7 @@ def _minuto_a_int(minuto):
 
 def _debe_enviar_alerta(alertas_enviadas, tipo_alerta, minuto_actual, xg_diff):
     """
-    Evita repetir alertas del mismo partido.
+    Aynı maçta alarmın tekrarlanmasını engeller.
     """
     for a in reversed(alertas_enviadas):
         minuto_anterior = _minuto_a_int(a.get("minuto", "0"))
@@ -98,8 +97,8 @@ def _debe_enviar_alerta(alertas_enviadas, tipo_alerta, minuto_actual, xg_diff):
 
 def _confirmar_con_lectura_previa(partido, xg_diff):
     """
-    Una señal marginal debe repetirse en dos lecturas seguidas.
-    Una dominancia fuerte se envía de inmediato.
+    Zayıf bir sinyal, art arda iki okumada tekrarlanmalıdır.
+    Güçlü bir baskı hemen gönderilir.
     """
     if abs(xg_diff) >= UMBRAL_XG_FUERTE:
         return True
@@ -161,7 +160,7 @@ def _registrar_alerta(
             goles_home, goles_away, stats,
         )
     except Exception as e:
-        print(f"    [!] No se pudo escribir alertas_log: {e}")
+        print(f"    [!] alertas_log dosyasına yazılamadı: {e}")
 
 
 def _guardar_snapshot(
@@ -193,7 +192,7 @@ def _mensaje_con_stats(
 
     if stats:
         lineas.append("")
-        lineas.append("━━━ Estadísticas ━━━")
+        lineas.append("━━━ İstatistikler ━━━")
 
         p = stats.get("posesion", {})
         t = stats.get("tiros_totales", {})
@@ -205,23 +204,23 @@ def _mensaje_con_stats(
             return str(v) if v else "0"
 
         lineas.append(
-            f"Posesión:       {_fmt(p.get('home', 50))}% "
+            f"Topa sahip olma: {_fmt(p.get('home', 50))}% "
             f"vs {_fmt(p.get('away', 50))}%"
         )
         lineas.append(
-            f"Tiros totales:  {_fmt(t.get('home', 0))} "
+            f"Toplam şut:      {_fmt(t.get('home', 0))} "
             f"vs {_fmt(t.get('away', 0))}"
         )
         lineas.append(
-            f"Tiros a puerta: {_fmt(tp.get('home', 0))} "
+            f"İsabetli şut:    {_fmt(tp.get('home', 0))} "
             f"vs {_fmt(tp.get('away', 0))}"
         )
         lineas.append(
-            f"Corners:        {_fmt(c.get('home', 0))} "
+            f"Korner:          {_fmt(c.get('home', 0))} "
             f"vs {_fmt(c.get('away', 0))}"
         )
         lineas.append(
-            f"Faltas:         {_fmt(f.get('home', 0))} "
+            f"Faul:            {_fmt(f.get('home', 0))} "
             f"vs {_fmt(f.get('away', 0))}"
         )
 
@@ -250,12 +249,13 @@ def _log_resolucion(partido, alerta, goles_home, goles_away, resultado):
             partido, alerta, goles_home, goles_away, resultado
         )
     except Exception as e:
-        print(f"    [!] No se pudo registrar la resolucion en alertas_log: {e}")
+        print(f"    [!] Sonuç alertas_log dosyasına kaydedilemedi: {e}")
 
 
 def _verificar_alertas(partido, goles_home, goles_away, estado):
     """
-    Verifica si las alertas enviadas resultaron en gol del equipo dominante.
+    Gönderilen alarmların baskın takımın golüyle sonuçlanıp
+    sonuçlanmadığını kontrol eder.
     """
     alertas = partido.get("alertas_enviadas", [])
     sin_resolver = [a for a in alertas if not a.get("resuelta")]
@@ -292,14 +292,14 @@ def _verificar_alertas(partido, goles_home, goles_away, estado):
             )
 
             msg = (
-                f"✅ ACIERTO\n"
-                f"{equipo_dom} marcó gol después de la alerta\n"
-                f"Alerta: {alerta['tipo']} (min {alerta['minuto']})\n"
+                f"✅ TUTTU\n"
+                f"{equipo_dom} alarmdan sonra gol attı\n"
+                f"Alarm: {alerta['tipo']} (dk {alerta['minuto']})\n"
                 f"⚽ {local} {goles_home} - {goles_away} {visitante}"
             )
 
             enviar_mensaje_telegram(msg)
-            print(f"    [ACIERTO] {alerta['tipo']} -> {equipo_dom} marcó")
+            print(f"    [TUTTU] {alerta['tipo']} -> {equipo_dom} gol attı")
             continue
 
         if marco_rival:
@@ -311,14 +311,14 @@ def _verificar_alertas(partido, goles_home, goles_away, estado):
             )
 
             msg = (
-                f"❌ FALLO\n"
-                f"{equipo_rival} (rival) marcó gol\n"
-                f"Alerta: {alerta['tipo']} (min {alerta['minuto']})\n"
+                f"❌ TUTMADI\n"
+                f"{equipo_rival} (rakip) gol attı\n"
+                f"Alarm: {alerta['tipo']} (dk {alerta['minuto']})\n"
                 f"⚽ {local} {goles_home} - {goles_away} {visitante}"
             )
 
             enviar_mensaje_telegram(msg)
-            print(f"    [FALLO] {alerta['tipo']} -> {equipo_rival} marcó")
+            print(f"    [TUTMADI] {alerta['tipo']} -> {equipo_rival} gol attı")
             continue
 
         if partido_terminado:
@@ -330,14 +330,14 @@ def _verificar_alertas(partido, goles_home, goles_away, estado):
             )
 
             msg = (
-                f"❌ FALLO\n"
-                f"Partido terminó sin gol de {equipo_dom}\n"
-                f"Alerta: {alerta['tipo']} (min {alerta['minuto']})\n"
+                f"❌ TUTMADI\n"
+                f"Maç {equipo_dom} golü olmadan bitti\n"
+                f"Alarm: {alerta['tipo']} (dk {alerta['minuto']})\n"
                 f"⚽ {local} {goles_home} - {goles_away} {visitante}"
             )
 
             enviar_mensaje_telegram(msg)
-            print(f"    [FALLO] {alerta['tipo']} -> sin gol de {equipo_dom}")
+            print(f"    [TUTMADI] {alerta['tipo']} -> {equipo_dom} gol atamadı")
 
 
 def _procesar_partido(partido):
@@ -351,7 +351,7 @@ def _procesar_partido(partido):
     )
 
     if estado is None:
-        print(f"  [!] {local} vs {visitante}: sin datos ESPN")
+        print(f"  [!] {local} vs {visitante}: ESPN'den veri yok")
         return
 
     if estado == "post":
@@ -370,7 +370,7 @@ def _procesar_partido(partido):
         return
 
     print(
-        f"  [LIVE] {local} vs {visitante} ({clock}) "
+        f"  [CANLI] {local} vs {visitante} ({clock}) "
         f"- {goles_home}-{goles_away}"
     )
 
@@ -394,7 +394,7 @@ def _procesar_partido(partido):
 
     print(
         f"    xG: {xg_home:.2f} vs {xg_away:.2f} "
-        f"(diff: {xg_home - xg_away:+.2f}) "
+        f"(fark: {xg_home - xg_away:+.2f}) "
         f"[{stats.get('fuente_xg', '?')}]"
     )
 
@@ -440,8 +440,8 @@ def _procesar_partido(partido):
     if alerta:
         if not _confirmar_con_lectura_previa(partido, xg_diff):
             print(
-                f"  [skip] {alerta['tipo']}: "
-                "sin confirmacion en la lectura previa"
+                f"  [atla] {alerta['tipo']}: "
+                "önceki okumada doğrulanmadı"
             )
 
         elif not _debe_enviar_alerta(
@@ -451,8 +451,8 @@ def _procesar_partido(partido):
             xg_diff
         ):
             print(
-                f"  [skip] {alerta['tipo']} repetida "
-                f"para {local} vs {visitante}"
+                f"  [atla] {alerta['tipo']} tekrar alarmı: "
+                f"{local} vs {visitante}"
             )
 
         else:
@@ -469,8 +469,8 @@ def _procesar_partido(partido):
                 )
 
                 print(
-                    f"  [ALERTA] {alerta['emoji']} "
-                    f"{alerta['tipo']} enviada para {local} vs {visitante}"
+                    f"  [ALARM] {alerta['emoji']} "
+                    f"{alerta['tipo']} gönderildi: {local} vs {visitante}"
                 )
 
     _guardar_snapshot(
@@ -492,8 +492,8 @@ def _ajustar_intervalo(partidos_en_vivo):
 
 def _fecha_inicio_utc(partido):
     """
-    Lee la fecha y hora UTC exactas del partido.
-    Si no existe una fecha válida, devuelve None.
+    Maçın tam UTC tarih ve saatini okur.
+    Geçerli bir tarih yoksa None döndürür.
     """
     fecha_str = partido.get("fecha_utc")
 
@@ -516,8 +516,8 @@ def _fecha_inicio_utc(partido):
 
 def _partido_ya_empezo(partido):
     """
-    Comprueba si el partido ya está cerca de comenzar,
-    usando fecha y hora UTC completas.
+    Maçın başlamaya yakın olup olmadığını,
+    tam UTC tarih ve saatiyle kontrol eder.
     """
     inicio = _fecha_inicio_utc(partido)
 
@@ -531,11 +531,11 @@ def _partido_ya_empezo(partido):
 
 def _partido_en_ventana(partido):
     """
-    Solo permite vigilar partidos desde 30 minutos antes
-    hasta 150 minutos después de su inicio.
+    Sadece başlangıçtan 30 dakika önce ile
+    başlangıçtan 150 dakika sonrası arasındaki maçları izler.
 
-    Compara la fecha UTC completa, no solo HH:MM.
-    Los registros antiguos sin fecha_utc quedan excluidos.
+    Sadece SS:DD değil, tam UTC tarihini karşılaştırır.
+    fecha_utc alanı olmayan eski kayıtlar dışarıda kalır.
     """
     inicio = _fecha_inicio_utc(partido)
 
@@ -552,13 +552,13 @@ def _partido_en_ventana(partido):
 
 
 def vigilar():
-    print("[monitor] Iniciando vigilancia de partidos EN VIVO (ESPN)...")
+    print("[monitor] CANLI maç takibi başlıyor (ESPN)...")
 
     data = _cargar()
     partidos = data.get("partidos", [])
 
     if not partidos:
-        print("[monitor] No hay partidos para vigilar.")
+        print("[monitor] Takip edilecek maç yok.")
         return
 
     partidos = [
@@ -566,10 +566,10 @@ def vigilar():
         if p.get("liga_slug") and p.get("liga_slug") != "all"
     ]
 
-    print(f"[monitor] {len(partidos)} partido(s) con slug valido.")
+    print(f"[monitor] Geçerli slug'a sahip {len(partidos)} maç.")
 
     if not partidos:
-        print("[monitor] No hay partidos con slug valido. Saliendo.")
+        print("[monitor] Geçerli slug'lı maç yok. Çıkılıyor.")
         return
 
     inicio_ciclo = time.time()
@@ -594,20 +594,20 @@ def vigilar():
 
         if not partidos_en_ventana:
             print(
-                f"[monitor] No hay partidos en ventana. "
-                f"({len(partidos_terminados)} terminados)"
+                f"[monitor] Zaman aralığında maç yok. "
+                f"({len(partidos_terminados)} bitti)"
             )
 
             if len(partidos_terminados) >= len(partidos):
-                print("[monitor] Todos los partidos terminaron. Saliendo.")
+                print("[monitor] Tüm maçlar bitti. Çıkılıyor.")
                 break
 
             time.sleep(INTERVALO_MAX)
             continue
 
         print(
-            f"[monitor] {len(partidos_en_ventana)} partido(s) "
-            f"en ventana, {len(partidos_terminados)} terminado(s)."
+            f"[monitor] {len(partidos_en_ventana)} maç "
+            f"takipte, {len(partidos_terminados)} maç bitti."
         )
 
         for partido in partidos_en_ventana:
@@ -616,7 +616,7 @@ def vigilar():
 
             except Exception as e:
                 print(
-                    f"[monitor] Error: {partido.get('local', '?')} "
+                    f"[monitor] Hata: {partido.get('local', '?')} "
                     f"vs {partido.get('visitante', '?')}: {e}"
                 )
                 traceback.print_exc()
@@ -626,12 +626,12 @@ def vigilar():
         intervalo = _ajustar_intervalo(partidos_en_ventana)
 
         print(
-            f"[monitor] Proximo ciclo en {intervalo // 60} min..."
+            f"[monitor] Sonraki tur {intervalo // 60} dk sonra..."
         )
 
         time.sleep(intervalo)
 
-    print("[monitor] Vigilancia finalizada.")
+    print("[monitor] Takip sona erdi.")
 
 
 if __name__ == "__main__":
