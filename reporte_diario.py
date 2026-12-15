@@ -1,8 +1,8 @@
 """
 reporte_diario.py
 -----------------
-Envia a Telegram el reporte de las 6am con resultados y acierto
-por tipo de alerta.
+Sabah 6 raporunu Telegram'a gönderir: sonuçlar ve
+alarm türüne göre tutma oranı.
 """
 
 import json
@@ -18,7 +18,7 @@ DIR_HISTORIAL_DIAS = DATA_DIR / "historial_dias"
 
 
 def _cargar_historial(fecha):
-    """Carga el historial de un dia especifico."""
+    """Belirli bir günün geçmişini yükler."""
     archivo = DIR_HISTORIAL_DIAS / f"{fecha}.json"
     if not archivo.exists():
         return []
@@ -29,7 +29,7 @@ def _cargar_historial(fecha):
 
 
 def _calcular_estadisticas(partidos):
-    """Calcula estadisticas de acierto por tipo de alerta."""
+    """Alarm türüne göre tutma istatistiklerini hesaplar."""
     stats = {}
     for p in partidos:
         for a in p.get("alertas_enviadas", []):
@@ -43,7 +43,7 @@ def _calcular_estadisticas(partidos):
 
 
 def _emoji_tipo(tipo):
-    """Devuelve el emoji para cada tipo de alerta."""
+    """Her alarm türü için emojiyi döndürür."""
     mapa = {
         "dominancia_xg": "🟠",
         "no_fav_domina": "🔴",
@@ -55,21 +55,21 @@ def _emoji_tipo(tipo):
 
 
 def _nombre_tipo(tipo):
-    """Nombre legible para cada tipo de alerta."""
+    """Her alarm türü için okunabilir ad."""
     mapa = {
-        "dominancia_xg": "Dominancia xG",
-        "no_fav_domina": "No favorito domina",
-        "xg_vs_marcador": "xG vs Marcador",
-        "cierre": "Cierre",
-        "ampliacion": "Ampliación",
+        "dominancia_xg": "xG Baskısı",
+        "no_fav_domina": "Favori Olmayan Baskın",
+        "xg_vs_marcador": "xG - Skor Farkı",
+        "cierre": "Kapanış",
+        "ampliacion": "Genişletme",
     }
     return mapa.get(tipo, tipo)
 
 
 def generar_reporte(fecha=None):
-    """Genera y envia el reporte diario por Telegram."""
+    """Günlük raporu oluşturur ve Telegram'a gönderir."""
     if ya_se_hizo("reporte"):
-        print("[reporte] Ya se envio el reporte de hoy.")
+        print("[rapor] Bugünün raporu zaten gönderildi.")
         return
 
     if fecha is None:
@@ -78,7 +78,7 @@ def generar_reporte(fecha=None):
 
     partidos = _cargar_historial(fecha)
     if not partidos:
-        print(f"[reporte] No hay historial para {fecha}.")
+        print(f"[rapor] {fecha} için geçmiş kaydı yok.")
         return
 
     stats = _calcular_estadisticas(partidos)
@@ -87,13 +87,13 @@ def generar_reporte(fecha=None):
     pct_total = round(total_aciertos / total_alertas * 100, 1) if total_alertas > 0 else 0
 
     lineas = [
-        f"<b>📊 Reporte diario — {fecha}</b>",
+        f"<b>📊 Günlük rapor — {fecha}</b>",
         f"",
-        f"Partidos: {len(partidos)}",
-        f"Total alertas: {total_alertas}",
-        f"Aciertos: {total_aciertos} ({pct_total}%)",
+        f"Maç sayısı: {len(partidos)}",
+        f"Toplam alarm: {total_alertas}",
+        f"Tutan: {total_aciertos} (%{pct_total})",
         f"",
-        f"<b>Por tipo de alerta:</b>",
+        f"<b>Alarm türüne göre:</b>",
     ]
 
     for tipo, s in sorted(stats.items()):
@@ -101,11 +101,11 @@ def generar_reporte(fecha=None):
         nombre = _nombre_tipo(tipo)
         pct = round(s["aciertos"] / s["total"] * 100, 1) if s["total"] > 0 else 0
         barra = "█" * int(pct / 10) + "░" * (10 - int(pct / 10))
-        lineas.append(f"  {emoji} {nombre}: {s['aciertos']}/{s['total']} ({pct}%) {barra}")
+        lineas.append(f"  {emoji} {nombre}: {s['aciertos']}/{s['total']} (%{pct}) {barra}")
 
-    # Detalle de partidos
+    # Maç detayları
     lineas.append("")
-    lineas.append("<b>Detalle:</b>")
+    lineas.append("<b>Detay:</b>")
     for p in partidos:
         resultado = p.get("resultado_final", {})
         goles_h = resultado.get("goles_home", "?")
@@ -129,32 +129,32 @@ def generar_reporte(fecha=None):
             f"{escapar_html(p.get('visitante', '?'))}{xg_str}"
         )
         if alertas:
-            lineas.append(f"    Alertas: {len(alertas)}, Aciertos: {aciertos}")
+            lineas.append(f"    Alarm: {len(alertas)}, Tutan: {aciertos}")
 
-    # Acumulado historico desde el log persistente (sobrevive a Fase 1)
+    # Kalıcı kayıttan tüm zamanların toplamı (Faz 1'den etkilenmez)
     try:
         acumulado = formatear_resumen()
         if acumulado and "Sin alertas" not in acumulado:
             lineas.append("")
             lineas.append(acumulado)
     except Exception as e:
-        print(f"[reporte] No se pudo leer alertas_log: {e}")
+        print(f"[rapor] alertas_log okunamadı: {e}")
 
     texto = "\n".join(lineas)
 
-    print(f"[reporte] Enviando reporte del {fecha}...")
+    print(f"[rapor] {fecha} raporu gönderiliyor...")
     exito = enviar_mensaje_telegram(texto)
 
     if exito:
         marcar_hecho("reporte")
-        print("[reporte] Reporte enviado.")
+        print("[rapor] Rapor gönderildi.")
     else:
-        print("[reporte] Error al enviar reporte.")
+        print("[rapor] Rapor gönderilirken hata oluştu.")
 
 
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
-    parser.add_argument("--fecha", help="Fecha YYYY-MM-DD (por defecto, ayer)")
+    parser.add_argument("--fecha", help="Tarih YYYY-MM-DD (varsayılan: dün)")
     args = parser.parse_args()
     generar_reporte(fecha=args.fecha)
