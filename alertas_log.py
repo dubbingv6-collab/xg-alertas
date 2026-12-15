@@ -1,11 +1,11 @@
 """
 alertas_log.py
 --------------
-Registro persistente (append-only) de alertas enviadas y resueltas.
+Gönderilen ve sonuçlanan alarmların kalıcı (sadece ekleme yapılan) kaydı.
 
-Por que existe: la Fase 1 reescribe `data/partidos_hoy.json` varias veces al
-dia. Sin este log, todo el historial de aciertos se perdia y no se podia
-calibrar el sistema. El log vive en `data/alertas_log.jsonl` y nunca se borra.
+Neden var: Faz 1, `data/partidos_hoy.json` dosyasını günde birkaç kez
+yeniden yazıyor. Bu kayıt olmasa tüm tutma geçmişi kaybolurdu ve sistem
+ayarlanamazdı. Kayıt `data/alertas_log.jsonl` içinde durur ve asla silinmez.
 """
 
 import json
@@ -28,7 +28,7 @@ def _escribir(registro):
 
 def registrar_envio(partido, alerta, minuto, xg_home, xg_away,
                     goles_home, goles_away, stats=None):
-    """Guarda una alerta en el momento en que se envia."""
+    """Bir alarmı gönderildiği anda kaydeder."""
     stats = stats or {}
     try:
         diff = float(xg_home or 0) - float(xg_away or 0)
@@ -60,7 +60,7 @@ def registrar_envio(partido, alerta, minuto, xg_home, xg_away,
 
 
 def registrar_resolucion(partido, alerta, goles_home, goles_away, resultado):
-    """Guarda el desenlace (acierto / fallo) de una alerta."""
+    """Bir alarmın sonucunu (tuttu / tutmadı) kaydeder."""
     _escribir({
         "evento": "resolucion",
         "timestamp": _ahora(),
@@ -83,7 +83,7 @@ def registrar_resolucion(partido, alerta, goles_home, goles_away, resultado):
 
 
 def leer_todo():
-    """Devuelve todos los registros del log (lista de dicts)."""
+    """Kaydın tüm satırlarını döndürür (sözlük listesi)."""
     if not ARCHIVO.exists():
         return []
     registros = []
@@ -104,9 +104,9 @@ def _clave(reg):
 
 def resumen():
     """
-    Empareja envios con resoluciones y devuelve estadisticas de acierto.
+    Gönderimleri sonuçlarla eşleştirir ve tutma istatistiklerini döndürür.
 
-    Devuelve un dict con:
+    Şu alanlara sahip bir sözlük döndürür:
       enviadas, resueltas, aciertos, fallos, tasa, por_tipo, por_minuto
     """
     regs = leer_todo()
@@ -155,24 +155,24 @@ def resumen():
 
 
 def formatear_resumen(datos=None):
-    """Texto legible del resumen para Telegram."""
+    """Telegram için okunabilir özet metni."""
     d = datos or resumen()
     if not d["resueltas"]:
         return "Sin alertas resueltas todavia."
 
     lineas = [
-        "📊 <b>Rendimiento de alertas</b>",
+        "📊 <b>Alarm performansı</b>",
         "",
-        f"Enviadas: {d['enviadas']}  |  Resueltas: {d['resueltas']}",
-        f"✅ Aciertos: {d['aciertos']}   ❌ Fallos: {d['fallos']}",
-        f"<b>Tasa de acierto: {d['tasa']}%</b>",
+        f"Gönderilen: {d['enviadas']}  |  Sonuçlanan: {d['resueltas']}",
+        f"✅ Tutan: {d['aciertos']}   ❌ Tutmayan: {d['fallos']}",
+        f"<b>Tutma oranı: %{d['tasa']}</b>",
     ]
     if d["por_tipo"]:
         lineas.append("")
-        lineas.append("<b>Por tipo</b>")
+        lineas.append("<b>Türe göre</b>")
         for tipo, v in sorted(d["por_tipo"].items(), key=lambda x: -x[1]["n"]):
             pct = round(v["aciertos"] / v["n"] * 100, 1) if v["n"] else 0
-            lineas.append(f"  {tipo}: {v['aciertos']}/{v['n']} ({pct}%)")
+            lineas.append(f"  {tipo}: {v['aciertos']}/{v['n']} (%{pct})")
     return "\n".join(lineas)
 
 
@@ -184,16 +184,16 @@ if __name__ == "__main__":
         pass
 
     d = resumen()
-    print(f"Archivo: {ARCHIVO}")
-    print(f"Enviadas: {d['enviadas']}  |  Resueltas: {d['resueltas']}")
-    print(f"Aciertos: {d['aciertos']}  |  Fallos: {d['fallos']}  |  Tasa: {d['tasa']}%")
+    print(f"Dosya: {ARCHIVO}")
+    print(f"Gönderilen: {d['enviadas']}  |  Sonuçlanan: {d['resueltas']}")
+    print(f"Tutan: {d['aciertos']}  |  Tutmayan: {d['fallos']}  |  Oran: %{d['tasa']}")
     if d["por_tipo"]:
-        print("\nPor tipo:")
+        print("\nTüre göre:")
         for tipo, v in sorted(d["por_tipo"].items(), key=lambda x: -x[1]["n"]):
             pct = round(v["aciertos"] / v["n"] * 100, 1) if v["n"] else 0
-            print(f"  {tipo:16s} {v['aciertos']:3d}/{v['n']:3d}  ({pct}%)")
+            print(f"  {tipo:16s} {v['aciertos']:3d}/{v['n']:3d}  (%{pct})")
     if d["por_minuto"]:
-        print("\nPor minuto:")
+        print("\nDakikaya göre:")
         for rango, v in sorted(d["por_minuto"].items()):
             pct = round(v["aciertos"] / v["n"] * 100, 1) if v["n"] else 0
-            print(f"  {rango}  {v['aciertos']:3d}/{v['n']:3d}  ({pct}%)")
+            print(f"  {rango}  {v['aciertos']:3d}/{v['n']:3d}  (%{pct})")
