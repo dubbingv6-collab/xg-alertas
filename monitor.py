@@ -551,6 +551,33 @@ def _partido_en_ventana(partido):
     return -margen_antes <= diferencia <= margen_despues
 
 
+def _partidos_pendientes(partidos, segundos_restantes):
+    """
+    Henüz bitmemiş ve bu çalışmanın kalan süresi içinde
+    takip penceresine girecek (veya zaten girmiş) maçları döndürür.
+    Eski, sonucu boş kalmış kayıtlar ve çok ilerideki maçlar sayılmaz.
+    """
+    ahora = datetime.datetime.now(datetime.timezone.utc)
+    limite = ahora + datetime.timedelta(seconds=segundos_restantes)
+    pendientes = []
+
+    for p in partidos:
+        if _esta_terminado(p):
+            continue
+
+        inicio = _fecha_inicio_utc(p)
+        if inicio is None:
+            continue
+
+        fin_ventana = inicio + datetime.timedelta(minutes=150)
+        inicio_ventana = inicio - datetime.timedelta(minutes=30)
+
+        if fin_ventana > ahora and inicio_ventana <= limite:
+            pendientes.append(p)
+
+    return pendientes
+
+
 def vigilar():
     print("[monitor] CANLI maç takibi başlıyor (ESPN)...")
 
@@ -588,26 +615,24 @@ def vigilar():
             if _partido_en_ventana(p) and not _esta_terminado(p)
         ]
 
-        partidos_terminados = [
-            p for p in partidos if _esta_terminado(p)
-        ]
-
         if not partidos_en_ventana:
+            restante = DURACION_CICLO - (time.time() - inicio_ciclo)
+            pendientes = _partidos_pendientes(partidos, restante)
+
             print(
                 f"[monitor] Zaman aralığında maç yok. "
-                f"({len(partidos_terminados)} bitti)"
+                f"({len(pendientes)} bekleyen)"
             )
 
-            if len(partidos_terminados) >= len(partidos):
-                print("[monitor] Tüm maçlar bitti. Çıkılıyor.")
+            if not pendientes:
+                print("[monitor] Bekleyen maç yok. Çıkılıyor.")
                 break
 
             time.sleep(INTERVALO_MAX)
             continue
 
         print(
-            f"[monitor] {len(partidos_en_ventana)} maç "
-            f"takipte, {len(partidos_terminados)} maç bitti."
+            f"[monitor] {len(partidos_en_ventana)} maç takipte."
         )
 
         for partido in partidos_en_ventana:
