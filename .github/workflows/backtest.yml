@@ -1,0 +1,25 @@
+
+name: Backtest xG
+
+on:
+  workflow_dispatch:
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Requests yukle
+        run: pip install requests
+
+      - name: Son 12 gunluk backtest
+        run: python backtest.py --recolectar
+        
