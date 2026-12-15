@@ -1,9 +1,8 @@
-
 """
 resumen.py
 ----------
-FASE 2: Envia a Telegram un resumen de los partidos
-de hoy y manana usando la fecha UTC exacta.
+FASE 2: Bugün ve yarın oynanacak maçların özetini
+UTC tarihine göre Telegram'a gönderir.
 """
 
 import json
@@ -19,7 +18,7 @@ ARCHIVO_PARTIDOS = DATA_DIR / "partidos_hoy.json"
 def enviar_resumen():
     if not ARCHIVO_PARTIDOS.exists():
         enviar_mensaje_telegram(
-            "Alertas XG\n\nNo hay partidos seleccionados para hoy."
+            "XG Alarmları\n\nBugün için seçilmiş maç yok."
         )
         return
 
@@ -28,9 +27,9 @@ def enviar_resumen():
             ARCHIVO_PARTIDOS.read_text(encoding="utf-8")
         )
     except Exception as e:
-        print(f"[resumen] Error leyendo archivo: {e}")
+        print(f"[resumen] Dosya okunurken hata: {e}")
         enviar_mensaje_telegram(
-            "Alertas XG\n\nError leyendo partidos del dia."
+            "XG Alarmları\n\nGünün maçları okunurken hata oluştu."
         )
         return
 
@@ -62,15 +61,15 @@ def enviar_resumen():
     por_liga = {}
 
     for p in partidos_actuales:
-        liga = p.get("liga", "Otra")
+        liga = p.get("liga", "Diğer")
         por_liga[liga] = por_liga.get(liga, 0) + 1
 
     lineas = [
-        "Alertas XG",
-        f"📊 Resumen del {hoy.isoformat()}",
+        "XG Alarmları",
+        f"📊 Günün özeti: {hoy.isoformat()}",
         "",
-        f"Total partidos: {len(partidos_actuales)}",
-        "(Hoy y manana, UTC)",
+        f"Toplam maç: {len(partidos_actuales)}",
+        "(Bugün ve yarın, UTC)",
         "",
     ]
 
@@ -78,19 +77,18 @@ def enviar_resumen():
         lineas.append(f"• {liga}: {por_liga[liga]}")
 
     if not partidos_actuales:
-        lineas.append("No hay partidos con fecha valida.")
+        lineas.append("Geçerli tarihli maç yok.")
 
     msg = "\n".join(lineas)
 
     enviar_mensaje_telegram(msg)
 
     print(
-        f"[resumen] Enviado: {len(partidos_actuales)} "
-        f"partidos actuales de {len(por_liga)} ligas. "
-        f"Archivo completo: {len(partidos)}"
+        f"[resumen] Gönderildi: {len(por_liga)} ligden "
+        f"{len(partidos_actuales)} güncel maç. "
+        f"Toplam dosya: {len(partidos)}"
     )
 
 
 if __name__ == "__main__":
     enviar_resumen()
-                
