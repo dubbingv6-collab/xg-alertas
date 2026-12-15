@@ -1,7 +1,7 @@
 {
-  "fecha": "2026-12-14",
-  "generado": "2026-12-14T18:09:33.415448+00:00",
-  "total": 514,
+  "fecha": "2026-12-15",
+  "generado": "2026-12-15T05:53:02.392555+00:00",
+  "total": 515,
   "partidos": [
     {
       "fixture_id": "401841315",
@@ -14200,6 +14200,29 @@
       "snapshots": [],
       "resultado_final": null,
       "actualizado_en": "2026-12-14T18:09:33.415445+00:00"
+    },
+    {
+      "fixture_id": "401940757",
+      "fecha_utc": "2026-12-17T00:30Z",
+      "liga_slug": "col.1",
+      "liga": "Liga BetPlay",
+      "liga_pais": "Colombia",
+      "local": "Atlético Bucaramanga",
+      "visitante": "Independiente Santa Fe",
+      "home_id": "6137",
+      "away_id": "5488",
+      "hora_utc": "00:30",
+      "favorito": "Atlético Bucaramanga",
+      "favorito_es_local": true,
+      "tipo_pronostico": "monitoreo_automatico",
+      "confianza": "",
+      "cuota_local": null,
+      "cuota_visitante": null,
+      "seleccionado_en": "2026-12-15T05:53:02.392537+00:00",
+      "version_seleccion": 4,
+      "alertas_enviadas": [],
+      "snapshots": [],
+      "resultado_final": null
     }
   ]
 }
