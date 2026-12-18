@@ -15304,163 +15304,44 @@
       "cuota_visitante": null,
       "seleccionado_en": "2026-12-17T01:15:39.582176+00:00",
       "version_seleccion": 4,
-      "alertas_enviadas": [],
+      "alertas_enviadas": [
+        {
+          "tipo": "ampliacion",
+          "emoji": "🔵",
+          "minuto": "45'+4'",
+          "xg_home": 1.47,
+          "xg_away": 0.26,
+          "xg_diff_envio": 1.21,
+          "equipo_dominante": "home",
+          "grandes_ocasiones": {
+            "home": 0,
+            "away": 0
+          },
+          "goles_home_envio": 1,
+          "goles_away_envio": 0,
+          "enviada_en": "2026-12-18T20:23:03.235793+00:00",
+          "resuelta": true,
+          "resultado": "acierto"
+        }
+      ],
       "snapshots": [
         {
-          "minuto": "2'",
-          "xg_home": 0.0,
-          "xg_away": 0.0,
-          "goles_home": 0,
-          "goles_away": 0,
-          "stats": {
-            "posesion": {
-              "home": 41.7,
-              "away": 58.3
-            },
-            "tiros_totales": {
-              "home": 0,
-              "away": 0
-            },
-            "tiros_puerta": {
-              "home": 0,
-              "away": 0
-            },
-            "tiros_bloqueados": {
-              "home": 0,
-              "away": 0
-            },
-            "corners": {
-              "home": 0,
-              "away": 0
-            },
-            "faltas": {
-              "home": 1,
-              "away": 0
-            },
-            "tarjetas_rojas": {
-              "home": 0,
-              "away": 0
-            },
-            "xg_reciente": null,
-            "grandes_ocasiones": null,
-            "favorito_es_local": true,
-            "fuente_xg": "estimado"
-          },
-          "timestamp": "2026-12-18T19:32:39.877652+00:00"
-        },
-        {
-          "minuto": "12'",
-          "xg_home": 0.04,
-          "xg_away": 0.25,
-          "goles_home": 0,
-          "goles_away": 0,
-          "stats": {
-            "posesion": {
-              "home": 64.7,
-              "away": 35.3
-            },
-            "tiros_totales": {
-              "home": 1,
-              "away": 1
-            },
-            "tiros_puerta": {
-              "home": 0,
-              "away": 0
-            },
-            "tiros_bloqueados": {
-              "home": 1,
-              "away": 0
-            },
-            "corners": {
-              "home": 0,
-              "away": 0
-            },
-            "faltas": {
-              "home": 2,
-              "away": 1
-            },
-            "tarjetas_rojas": {
-              "home": 0,
-              "away": 0
-            },
-            "xg_reciente": {
-              "home": 0.04,
-              "away": 0.25
-            },
-            "grandes_ocasiones": {
-              "home": 0,
-              "away": 0
-            },
-            "favorito_es_local": true,
-            "fuente_xg": "coordenadas"
-          },
-          "timestamp": "2026-12-18T19:42:40.707604+00:00"
-        },
-        {
-          "minuto": "22'",
-          "xg_home": 0.53,
+          "minuto": "42'",
+          "xg_home": 1.05,
           "xg_away": 0.16,
           "goles_home": 1,
           "goles_away": 0,
           "stats": {
             "posesion": {
-              "home": 66.5,
-              "away": 33.5
+              "home": 73.2,
+              "away": 26.8
             },
             "tiros_totales": {
-              "home": 5,
+              "home": 9,
               "away": 1
             },
             "tiros_puerta": {
-              "home": 3,
-              "away": 0
-            },
-            "tiros_bloqueados": {
-              "home": 1,
-              "away": 0
-            },
-            "corners": {
-              "home": 1,
-              "away": 0
-            },
-            "faltas": {
-              "home": 2,
-              "away": 1
-            },
-            "tarjetas_rojas": {
-              "home": 0,
-              "away": 0
-            },
-            "xg_reciente": {
-              "home": 0.49,
-              "away": 0.16
-            },
-            "grandes_ocasiones": {
-              "home": 0,
-              "away": 0
-            },
-            "favorito_es_local": true,
-            "fuente_xg": "coordenadas"
-          },
-          "timestamp": "2026-12-18T19:52:41.906583+00:00"
-        },
-        {
-          "minuto": "32'",
-          "xg_home": 0.96,
-          "xg_away": 0.16,
-          "goles_home": 1,
-          "goles_away": 0,
-          "stats": {
-            "posesion": {
-              "home": 69.2,
-              "away": 30.8
-            },
-            "tiros_totales": {
-              "home": 8,
-              "away": 1
-            },
-            "tiros_puerta": {
-              "home": 3,
+              "home": 4,
               "away": 0
             },
             "tiros_bloqueados": {
@@ -15468,7 +15349,7 @@
               "away": 0
             },
             "corners": {
-              "home": 1,
+              "home": 4,
               "away": 0
             },
             "faltas": {
@@ -15480,7 +15361,7 @@
               "away": 0
             },
             "xg_reciente": {
-              "home": 0.55,
+              "home": 0.52,
               "away": 0.0
             },
             "grandes_ocasiones": {
@@ -15490,11 +15371,350 @@
             "favorito_es_local": true,
             "fuente_xg": "coordenadas"
           },
-          "timestamp": "2026-12-18T20:02:42.870019+00:00"
+          "timestamp": "2026-12-18T20:13:01.785379+00:00"
+        },
+        {
+          "minuto": "45'+4'",
+          "xg_home": 1.47,
+          "xg_away": 0.26,
+          "goles_home": 1,
+          "goles_away": 0,
+          "stats": {
+            "posesion": {
+              "home": 72.7,
+              "away": 27.3
+            },
+            "tiros_totales": {
+              "home": 12,
+              "away": 2
+            },
+            "tiros_puerta": {
+              "home": 6,
+              "away": 1
+            },
+            "tiros_bloqueados": {
+              "home": 2,
+              "away": 0
+            },
+            "corners": {
+              "home": 4,
+              "away": 1
+            },
+            "faltas": {
+              "home": 2,
+              "away": 2
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": {
+              "home": 0.51,
+              "away": 0.1
+            },
+            "grandes_ocasiones": {
+              "home": 0,
+              "away": 0
+            },
+            "favorito_es_local": true,
+            "fuente_xg": "coordenadas"
+          },
+          "timestamp": "2026-12-18T20:23:03.236066+00:00"
+        },
+        {
+          "minuto": "45'+4'",
+          "xg_home": 1.47,
+          "xg_away": 0.34,
+          "goles_home": 1,
+          "goles_away": 0,
+          "stats": {
+            "posesion": {
+              "home": 72.7,
+              "away": 27.3
+            },
+            "tiros_totales": {
+              "home": 12,
+              "away": 3
+            },
+            "tiros_puerta": {
+              "home": 6,
+              "away": 2
+            },
+            "tiros_bloqueados": {
+              "home": 2,
+              "away": 0
+            },
+            "corners": {
+              "home": 4,
+              "away": 1
+            },
+            "faltas": {
+              "home": 2,
+              "away": 2
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": {
+              "home": 0.51,
+              "away": 0.17
+            },
+            "grandes_ocasiones": {
+              "home": 0,
+              "away": 0
+            },
+            "favorito_es_local": true,
+            "fuente_xg": "coordenadas"
+          },
+          "timestamp": "2026-12-18T20:33:03.964338+00:00"
+        },
+        {
+          "minuto": "53'",
+          "xg_home": 1.49,
+          "xg_away": 0.41,
+          "goles_home": 1,
+          "goles_away": 0,
+          "stats": {
+            "posesion": {
+              "home": 70.8,
+              "away": 29.2
+            },
+            "tiros_totales": {
+              "home": 13,
+              "away": 4
+            },
+            "tiros_puerta": {
+              "home": 6,
+              "away": 2
+            },
+            "tiros_bloqueados": {
+              "home": 3,
+              "away": 0
+            },
+            "corners": {
+              "home": 5,
+              "away": 1
+            },
+            "faltas": {
+              "home": 2,
+              "away": 2
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": {
+              "home": 0.44,
+              "away": 0.25
+            },
+            "grandes_ocasiones": {
+              "home": 0,
+              "away": 0
+            },
+            "favorito_es_local": true,
+            "fuente_xg": "coordenadas"
+          },
+          "timestamp": "2026-12-18T20:43:04.480008+00:00"
+        },
+        {
+          "minuto": "63'",
+          "xg_home": 1.87,
+          "xg_away": 0.41,
+          "goles_home": 1,
+          "goles_away": 0,
+          "stats": {
+            "posesion": {
+              "home": 67.2,
+              "away": 32.8
+            },
+            "tiros_totales": {
+              "home": 17,
+              "away": 4
+            },
+            "tiros_puerta": {
+              "home": 8,
+              "away": 2
+            },
+            "tiros_bloqueados": {
+              "home": 4,
+              "away": 0
+            },
+            "corners": {
+              "home": 7,
+              "away": 1
+            },
+            "faltas": {
+              "home": 2,
+              "away": 3
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": {
+              "home": 0.41,
+              "away": 0.07
+            },
+            "grandes_ocasiones": {
+              "home": 0,
+              "away": 0
+            },
+            "favorito_es_local": true,
+            "fuente_xg": "coordenadas"
+          },
+          "timestamp": "2026-12-18T20:53:05.081574+00:00"
+        },
+        {
+          "minuto": "73'",
+          "xg_home": 2.08,
+          "xg_away": 0.48,
+          "goles_home": 2,
+          "goles_away": 0,
+          "stats": {
+            "posesion": {
+              "home": 67.5,
+              "away": 32.5
+            },
+            "tiros_totales": {
+              "home": 18,
+              "away": 5
+            },
+            "tiros_puerta": {
+              "home": 9,
+              "away": 2
+            },
+            "tiros_bloqueados": {
+              "home": 4,
+              "away": 1
+            },
+            "corners": {
+              "home": 8,
+              "away": 1
+            },
+            "faltas": {
+              "home": 2,
+              "away": 3
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": {
+              "home": 0.51,
+              "away": 0.07
+            },
+            "grandes_ocasiones": {
+              "home": 0,
+              "away": 0
+            },
+            "favorito_es_local": true,
+            "fuente_xg": "coordenadas"
+          },
+          "timestamp": "2026-12-18T21:03:06.213448+00:00"
+        },
+        {
+          "minuto": "83'",
+          "xg_home": 2.15,
+          "xg_away": 0.73,
+          "goles_home": 2,
+          "goles_away": 0,
+          "stats": {
+            "posesion": {
+              "home": 65.1,
+              "away": 34.9
+            },
+            "tiros_totales": {
+              "home": 19,
+              "away": 7
+            },
+            "tiros_puerta": {
+              "home": 9,
+              "away": 4
+            },
+            "tiros_bloqueados": {
+              "home": 5,
+              "away": 1
+            },
+            "corners": {
+              "home": 8,
+              "away": 1
+            },
+            "faltas": {
+              "home": 2,
+              "away": 3
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": {
+              "home": 0.07,
+              "away": 0.25
+            },
+            "grandes_ocasiones": {
+              "home": 0,
+              "away": 0
+            },
+            "favorito_es_local": true,
+            "fuente_xg": "coordenadas"
+          },
+          "timestamp": "2026-12-18T21:13:06.732685+00:00"
+        },
+        {
+          "minuto": "90'+3'",
+          "xg_home": 2.15,
+          "xg_away": 0.73,
+          "goles_home": 2,
+          "goles_away": 0,
+          "stats": {
+            "posesion": {
+              "home": 63.5,
+              "away": 36.5
+            },
+            "tiros_totales": {
+              "home": 19,
+              "away": 7
+            },
+            "tiros_puerta": {
+              "home": 9,
+              "away": 4
+            },
+            "tiros_bloqueados": {
+              "home": 5,
+              "away": 1
+            },
+            "corners": {
+              "home": 8,
+              "away": 1
+            },
+            "faltas": {
+              "home": 3,
+              "away": 4
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": {
+              "home": 0.0,
+              "away": 0.11
+            },
+            "grandes_ocasiones": {
+              "home": 0,
+              "away": 0
+            },
+            "favorito_es_local": true,
+            "fuente_xg": "coordenadas"
+          },
+          "timestamp": "2026-12-18T21:23:07.150184+00:00"
         }
       ],
-      "resultado_final": null,
-      "actualizado_en": "2026-12-18T20:18:20.440982+00:00"
+      "resultado_final": {
+        "goles_home": 2,
+        "goles_away": 0
+      },
+      "actualizado_en": "2026-12-18T17:12:10.070918+00:00"
     },
     {
       "fixture_id": "401875016",
@@ -16026,71 +16246,23 @@
       "alertas_enviadas": [],
       "snapshots": [
         {
-          "minuto": "6'",
-          "xg_home": 0.0,
-          "xg_away": 0.02,
-          "goles_home": 0,
-          "goles_away": 0,
-          "stats": {
-            "posesion": {
-              "home": 16.7,
-              "away": 83.3
-            },
-            "tiros_totales": {
-              "home": 0,
-              "away": 1
-            },
-            "tiros_puerta": {
-              "home": 0,
-              "away": 0
-            },
-            "tiros_bloqueados": {
-              "home": 0,
-              "away": 0
-            },
-            "corners": {
-              "home": 0,
-              "away": 0
-            },
-            "faltas": {
-              "home": 2,
-              "away": 0
-            },
-            "tarjetas_rojas": {
-              "home": 0,
-              "away": 0
-            },
-            "xg_reciente": {
-              "home": 0.0,
-              "away": 0.02
-            },
-            "grandes_ocasiones": {
-              "home": 0,
-              "away": 0
-            },
-            "favorito_es_local": false,
-            "fuente_xg": "coordenadas"
-          },
-          "timestamp": "2026-12-18T19:52:42.183643+00:00"
-        },
-        {
-          "minuto": "15'",
+          "minuto": "26'",
           "xg_home": 0.55,
-          "xg_away": 0.65,
+          "xg_away": 0.72,
           "goles_home": 0,
-          "goles_away": 0,
+          "goles_away": 2,
           "stats": {
             "posesion": {
-              "home": 23.2,
-              "away": 76.8
+              "home": 24.9,
+              "away": 75.1
             },
             "tiros_totales": {
               "home": 3,
-              "away": 3
+              "away": 4
             },
             "tiros_puerta": {
               "home": 1,
-              "away": 2
+              "away": 3
             },
             "tiros_bloqueados": {
               "home": 1,
@@ -16102,15 +16274,15 @@
             },
             "faltas": {
               "home": 4,
-              "away": 0
+              "away": 1
             },
             "tarjetas_rojas": {
               "home": 0,
               "away": 0
             },
             "xg_reciente": {
-              "home": 0.55,
-              "away": 0.65
+              "home": 0.0,
+              "away": 0.7
             },
             "grandes_ocasiones": {
               "home": 1,
@@ -16119,11 +16291,398 @@
             "favorito_es_local": false,
             "fuente_xg": "coordenadas"
           },
-          "timestamp": "2026-12-18T20:02:43.123301+00:00"
+          "timestamp": "2026-12-18T20:13:01.969834+00:00"
+        },
+        {
+          "minuto": "36'",
+          "xg_home": 0.7,
+          "xg_away": 0.89,
+          "goles_home": 0,
+          "goles_away": 2,
+          "stats": {
+            "posesion": {
+              "home": 27.0,
+              "away": 73.0
+            },
+            "tiros_totales": {
+              "home": 4,
+              "away": 5
+            },
+            "tiros_puerta": {
+              "home": 2,
+              "away": 4
+            },
+            "tiros_bloqueados": {
+              "home": 1,
+              "away": 0
+            },
+            "corners": {
+              "home": 2,
+              "away": 1
+            },
+            "faltas": {
+              "home": 6,
+              "away": 3
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": {
+              "home": 0.15,
+              "away": 0.17
+            },
+            "grandes_ocasiones": {
+              "home": 1,
+              "away": 1
+            },
+            "favorito_es_local": false,
+            "fuente_xg": "coordenadas"
+          },
+          "timestamp": "2026-12-18T20:23:03.512060+00:00"
+        },
+        {
+          "minuto": "45'+1'",
+          "xg_home": 0.8,
+          "xg_away": 1.24,
+          "goles_home": 0,
+          "goles_away": 3,
+          "stats": {
+            "posesion": {
+              "home": 30.8,
+              "away": 69.2
+            },
+            "tiros_totales": {
+              "home": 6,
+              "away": 6
+            },
+            "tiros_puerta": {
+              "home": 2,
+              "away": 5
+            },
+            "tiros_bloqueados": {
+              "home": 1,
+              "away": 0
+            },
+            "corners": {
+              "home": 2,
+              "away": 1
+            },
+            "faltas": {
+              "home": 7,
+              "away": 7
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": {
+              "home": 0.1,
+              "away": 0.35
+            },
+            "grandes_ocasiones": {
+              "home": 1,
+              "away": 2
+            },
+            "favorito_es_local": false,
+            "fuente_xg": "coordenadas"
+          },
+          "timestamp": "2026-12-18T20:33:04.065534+00:00"
+        },
+        {
+          "minuto": "45'+1'",
+          "xg_home": 0.8,
+          "xg_away": 1.24,
+          "goles_home": 0,
+          "goles_away": 3,
+          "stats": {
+            "posesion": {
+              "home": 29.7,
+              "away": 70.3
+            },
+            "tiros_totales": {
+              "home": 6,
+              "away": 6
+            },
+            "tiros_puerta": {
+              "home": 2,
+              "away": 5
+            },
+            "tiros_bloqueados": {
+              "home": 1,
+              "away": 0
+            },
+            "corners": {
+              "home": 2,
+              "away": 1
+            },
+            "faltas": {
+              "home": 7,
+              "away": 7
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": {
+              "home": 0.1,
+              "away": 0.35
+            },
+            "grandes_ocasiones": {
+              "home": 1,
+              "away": 2
+            },
+            "favorito_es_local": false,
+            "fuente_xg": "coordenadas"
+          },
+          "timestamp": "2026-12-18T20:43:04.604270+00:00"
+        },
+        {
+          "minuto": "48'",
+          "xg_home": 1.24,
+          "xg_away": 1.24,
+          "goles_home": 0,
+          "goles_away": 3,
+          "stats": {
+            "posesion": {
+              "home": 29.6,
+              "away": 70.4
+            },
+            "tiros_totales": {
+              "home": 6,
+              "away": 6
+            },
+            "tiros_puerta": {
+              "home": 2,
+              "away": 5
+            },
+            "tiros_bloqueados": {
+              "home": 1,
+              "away": 0
+            },
+            "corners": {
+              "home": 3,
+              "away": 1
+            },
+            "faltas": {
+              "home": 7,
+              "away": 7
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": {
+              "home": 0.1,
+              "away": 0.35
+            },
+            "grandes_ocasiones": {
+              "home": 1,
+              "away": 2
+            },
+            "favorito_es_local": false,
+            "fuente_xg": "coordenadas"
+          },
+          "timestamp": "2026-12-18T20:53:05.192060+00:00"
+        },
+        {
+          "minuto": "58'",
+          "xg_home": 1.48,
+          "xg_away": 1.24,
+          "goles_home": 1,
+          "goles_away": 3,
+          "stats": {
+            "posesion": {
+              "home": 28.8,
+              "away": 71.2
+            },
+            "tiros_totales": {
+              "home": 8,
+              "away": 6
+            },
+            "tiros_puerta": {
+              "home": 3,
+              "away": 5
+            },
+            "tiros_bloqueados": {
+              "home": 1,
+              "away": 0
+            },
+            "corners": {
+              "home": 4,
+              "away": 1
+            },
+            "faltas": {
+              "home": 8,
+              "away": 7
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": {
+              "home": 0.24,
+              "away": 0.0
+            },
+            "grandes_ocasiones": {
+              "home": 1,
+              "away": 2
+            },
+            "favorito_es_local": false,
+            "fuente_xg": "coordenadas"
+          },
+          "timestamp": "2026-12-18T21:03:06.333120+00:00"
+        },
+        {
+          "minuto": "68'",
+          "xg_home": 1.54,
+          "xg_away": 1.35,
+          "goles_home": 1,
+          "goles_away": 4,
+          "stats": {
+            "posesion": {
+              "home": 29.6,
+              "away": 70.4
+            },
+            "tiros_totales": {
+              "home": 11,
+              "away": 7
+            },
+            "tiros_puerta": {
+              "home": 4,
+              "away": 6
+            },
+            "tiros_bloqueados": {
+              "home": 2,
+              "away": 0
+            },
+            "corners": {
+              "home": 5,
+              "away": 1
+            },
+            "faltas": {
+              "home": 10,
+              "away": 7
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": {
+              "home": 0.27,
+              "away": 0.11
+            },
+            "grandes_ocasiones": {
+              "home": 1,
+              "away": 2
+            },
+            "favorito_es_local": false,
+            "fuente_xg": "coordenadas"
+          },
+          "timestamp": "2026-12-18T21:13:06.833894+00:00"
+        },
+        {
+          "minuto": "78'",
+          "xg_home": 1.61,
+          "xg_away": 1.35,
+          "goles_home": 1,
+          "goles_away": 4,
+          "stats": {
+            "posesion": {
+              "home": 29.9,
+              "away": 70.1
+            },
+            "tiros_totales": {
+              "home": 13,
+              "away": 7
+            },
+            "tiros_puerta": {
+              "home": 5,
+              "away": 6
+            },
+            "tiros_bloqueados": {
+              "home": 2,
+              "away": 0
+            },
+            "corners": {
+              "home": 5,
+              "away": 1
+            },
+            "faltas": {
+              "home": 12,
+              "away": 8
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": {
+              "home": 0.07,
+              "away": 0.11
+            },
+            "grandes_ocasiones": {
+              "home": 1,
+              "away": 2
+            },
+            "favorito_es_local": false,
+            "fuente_xg": "coordenadas"
+          },
+          "timestamp": "2026-12-18T21:23:07.255082+00:00"
+        },
+        {
+          "minuto": "88'",
+          "xg_home": 1.94,
+          "xg_away": 1.48,
+          "goles_home": 1,
+          "goles_away": 5,
+          "stats": {
+            "posesion": {
+              "home": 31.2,
+              "away": 68.8
+            },
+            "tiros_totales": {
+              "home": 16,
+              "away": 8
+            },
+            "tiros_puerta": {
+              "home": 7,
+              "away": 7
+            },
+            "tiros_bloqueados": {
+              "home": 2,
+              "away": 0
+            },
+            "corners": {
+              "home": 8,
+              "away": 1
+            },
+            "faltas": {
+              "home": 12,
+              "away": 8
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": {
+              "home": 0.16,
+              "away": 0.13
+            },
+            "grandes_ocasiones": {
+              "home": 1,
+              "away": 2
+            },
+            "favorito_es_local": false,
+            "fuente_xg": "coordenadas"
+          },
+          "timestamp": "2026-12-18T21:33:07.759217+00:00"
         }
       ],
-      "resultado_final": null,
-      "actualizado_en": "2026-12-18T20:18:20.441010+00:00"
+      "resultado_final": {
+        "goles_home": 1,
+        "goles_away": 5
+      },
+      "actualizado_en": "2026-12-18T17:12:10.070938+00:00"
     },
     {
       "fixture_id": "401875503",
@@ -16147,325 +16706,43 @@
       "alertas_enviadas": [],
       "snapshots": [
         {
-          "minuto": "1'",
-          "xg_home": 0.0,
-          "xg_away": 0.0,
-          "goles_home": 0,
-          "goles_away": 0,
-          "stats": {
-            "posesion": {
-              "home": 0.0,
-              "away": 0.0
-            },
-            "tiros_totales": {
-              "home": 0,
-              "away": 0
-            },
-            "tiros_puerta": {
-              "home": 0,
-              "away": 0
-            },
-            "tiros_bloqueados": {
-              "home": 0,
-              "away": 0
-            },
-            "corners": {
-              "home": 0,
-              "away": 0
-            },
-            "faltas": {
-              "home": 0,
-              "away": 0
-            },
-            "tarjetas_rojas": {
-              "home": 0,
-              "away": 0
-            },
-            "xg_reciente": null,
-            "grandes_ocasiones": null,
-            "favorito_es_local": true,
-            "fuente_xg": "estimado"
-          },
-          "timestamp": "2026-12-18T19:02:37.830588+00:00"
-        },
-        {
-          "minuto": "11'",
-          "xg_home": 0.08,
-          "xg_away": 0.08,
-          "goles_home": 0,
-          "goles_away": 0,
-          "stats": {
-            "posesion": {
-              "home": 60.7,
-              "away": 39.3
-            },
-            "tiros_totales": {
-              "home": 1,
-              "away": 2
-            },
-            "tiros_puerta": {
-              "home": 0,
-              "away": 0
-            },
-            "tiros_bloqueados": {
-              "home": 1,
-              "away": 1
-            },
-            "corners": {
-              "home": 1,
-              "away": 0
-            },
-            "faltas": {
-              "home": 0,
-              "away": 3
-            },
-            "tarjetas_rojas": {
-              "home": 0,
-              "away": 0
-            },
-            "xg_reciente": {
-              "home": 0.08,
-              "away": 0.08
-            },
-            "grandes_ocasiones": {
-              "home": 0,
-              "away": 0
-            },
-            "favorito_es_local": true,
-            "fuente_xg": "coordenadas"
-          },
-          "timestamp": "2026-12-18T19:12:38.662484+00:00"
-        },
-        {
-          "minuto": "21'",
-          "xg_home": 0.3,
-          "xg_away": 0.08,
-          "goles_home": 1,
-          "goles_away": 0,
-          "stats": {
-            "posesion": {
-              "home": 61.5,
-              "away": 38.5
-            },
-            "tiros_totales": {
-              "home": 3,
-              "away": 2
-            },
-            "tiros_puerta": {
-              "home": 1,
-              "away": 0
-            },
-            "tiros_bloqueados": {
-              "home": 1,
-              "away": 1
-            },
-            "corners": {
-              "home": 1,
-              "away": 0
-            },
-            "faltas": {
-              "home": 4,
-              "away": 3
-            },
-            "tarjetas_rojas": {
-              "home": 0,
-              "away": 0
-            },
-            "xg_reciente": {
-              "home": 0.22,
-              "away": 0.05
-            },
-            "grandes_ocasiones": {
-              "home": 0,
-              "away": 0
-            },
-            "favorito_es_local": true,
-            "fuente_xg": "coordenadas"
-          },
-          "timestamp": "2026-12-18T19:22:39.399325+00:00"
-        },
-        {
-          "minuto": "31'",
-          "xg_home": 0.8,
-          "xg_away": 0.08,
+          "minuto": "56'",
+          "xg_home": 0.94,
+          "xg_away": 0.58,
           "goles_home": 2,
           "goles_away": 0,
           "stats": {
             "posesion": {
-              "home": 57.9,
-              "away": 42.1
+              "home": 49.1,
+              "away": 50.9
             },
             "tiros_totales": {
-              "home": 4,
-              "away": 2
-            },
-            "tiros_puerta": {
-              "home": 2,
-              "away": 0
-            },
-            "tiros_bloqueados": {
-              "home": 1,
-              "away": 1
-            },
-            "corners": {
-              "home": 1,
-              "away": 0
-            },
-            "faltas": {
-              "home": 4,
-              "away": 3
-            },
-            "tarjetas_rojas": {
-              "home": 0,
-              "away": 0
-            },
-            "xg_reciente": {
-              "home": 0.63,
-              "away": 0.0
-            },
-            "grandes_ocasiones": {
-              "home": 1,
-              "away": 0
-            },
-            "favorito_es_local": true,
-            "fuente_xg": "coordenadas"
-          },
-          "timestamp": "2026-12-18T19:32:40.249764+00:00"
-        },
-        {
-          "minuto": "41'",
-          "xg_home": 0.8,
-          "xg_away": 0.25,
-          "goles_home": 2,
-          "goles_away": 0,
-          "stats": {
-            "posesion": {
-              "home": 53.7,
-              "away": 46.3
-            },
-            "tiros_totales": {
-              "home": 4,
-              "away": 3
-            },
-            "tiros_puerta": {
-              "home": 2,
-              "away": 1
-            },
-            "tiros_bloqueados": {
-              "home": 1,
-              "away": 1
-            },
-            "corners": {
-              "home": 1,
-              "away": 0
-            },
-            "faltas": {
-              "home": 6,
-              "away": 5
-            },
-            "tarjetas_rojas": {
-              "home": 0,
-              "away": 0
-            },
-            "xg_reciente": {
-              "home": 0.0,
-              "away": 0.17
-            },
-            "grandes_ocasiones": {
-              "home": 1,
-              "away": 0
-            },
-            "favorito_es_local": true,
-            "fuente_xg": "coordenadas"
-          },
-          "timestamp": "2026-12-18T19:42:41.116169+00:00"
-        },
-        {
-          "minuto": "45'",
-          "xg_home": 0.8,
-          "xg_away": 0.27,
-          "goles_home": 2,
-          "goles_away": 0,
-          "stats": {
-            "posesion": {
-              "home": 51.0,
-              "away": 49.0
-            },
-            "tiros_totales": {
-              "home": 4,
-              "away": 4
-            },
-            "tiros_puerta": {
-              "home": 2,
-              "away": 1
-            },
-            "tiros_bloqueados": {
-              "home": 1,
-              "away": 1
-            },
-            "corners": {
-              "home": 1,
-              "away": 0
-            },
-            "faltas": {
-              "home": 6,
+              "home": 5,
               "away": 6
             },
-            "tarjetas_rojas": {
-              "home": 0,
-              "away": 0
-            },
-            "xg_reciente": {
-              "home": 0.0,
-              "away": 0.19
-            },
-            "grandes_ocasiones": {
-              "home": 1,
-              "away": 0
-            },
-            "favorito_es_local": true,
-            "fuente_xg": "coordenadas"
-          },
-          "timestamp": "2026-12-18T19:52:42.472938+00:00"
-        },
-        {
-          "minuto": "45'",
-          "xg_home": 0.8,
-          "xg_away": 0.27,
-          "goles_home": 2,
-          "goles_away": 0,
-          "stats": {
-            "posesion": {
-              "home": 51.3,
-              "away": 48.7
-            },
-            "tiros_totales": {
-              "home": 4,
-              "away": 4
-            },
             "tiros_puerta": {
               "home": 2,
               "away": 1
             },
             "tiros_bloqueados": {
-              "home": 1,
-              "away": 1
+              "home": 2,
+              "away": 2
             },
             "corners": {
               "home": 1,
-              "away": 0
+              "away": 1
             },
             "faltas": {
               "home": 6,
-              "away": 6
+              "away": 8
             },
             "tarjetas_rojas": {
               "home": 0,
               "away": 0
             },
             "xg_reciente": {
-              "home": 0.0,
-              "away": 0.19
+              "home": 0.14,
+              "away": 0.34
             },
             "grandes_ocasiones": {
               "home": 1,
@@ -16474,11 +16751,158 @@
             "favorito_es_local": true,
             "fuente_xg": "coordenadas"
           },
-          "timestamp": "2026-12-18T20:02:43.296986+00:00"
+          "timestamp": "2026-12-18T20:13:02.319988+00:00"
+        },
+        {
+          "minuto": "65'",
+          "xg_home": 1.01,
+          "xg_away": 1.17,
+          "goles_home": 2,
+          "goles_away": 0,
+          "stats": {
+            "posesion": {
+              "home": 45.0,
+              "away": 55.0
+            },
+            "tiros_totales": {
+              "home": 6,
+              "away": 9
+            },
+            "tiros_puerta": {
+              "home": 2,
+              "away": 2
+            },
+            "tiros_bloqueados": {
+              "home": 2,
+              "away": 3
+            },
+            "corners": {
+              "home": 1,
+              "away": 1
+            },
+            "faltas": {
+              "home": 9,
+              "away": 9
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": {
+              "home": 0.21,
+              "away": 0.72
+            },
+            "grandes_ocasiones": {
+              "home": 1,
+              "away": 1
+            },
+            "favorito_es_local": true,
+            "fuente_xg": "coordenadas"
+          },
+          "timestamp": "2026-12-18T20:23:03.614043+00:00"
+        },
+        {
+          "minuto": "76'",
+          "xg_home": 1.01,
+          "xg_away": 1.17,
+          "goles_home": 2,
+          "goles_away": 0,
+          "stats": {
+            "posesion": {
+              "home": 41.8,
+              "away": 58.2
+            },
+            "tiros_totales": {
+              "home": 6,
+              "away": 9
+            },
+            "tiros_puerta": {
+              "home": 2,
+              "away": 2
+            },
+            "tiros_bloqueados": {
+              "home": 2,
+              "away": 3
+            },
+            "corners": {
+              "home": 1,
+              "away": 1
+            },
+            "faltas": {
+              "home": 9,
+              "away": 10
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": {
+              "home": 0.0,
+              "away": 0.24
+            },
+            "grandes_ocasiones": {
+              "home": 1,
+              "away": 1
+            },
+            "favorito_es_local": true,
+            "fuente_xg": "coordenadas"
+          },
+          "timestamp": "2026-12-18T20:33:04.167044+00:00"
+        },
+        {
+          "minuto": "86'",
+          "xg_home": 1.03,
+          "xg_away": 1.65,
+          "goles_home": 2,
+          "goles_away": 0,
+          "stats": {
+            "posesion": {
+              "home": 40.1,
+              "away": 59.9
+            },
+            "tiros_totales": {
+              "home": 7,
+              "away": 13
+            },
+            "tiros_puerta": {
+              "home": 2,
+              "away": 4
+            },
+            "tiros_bloqueados": {
+              "home": 2,
+              "away": 4
+            },
+            "corners": {
+              "home": 1,
+              "away": 2
+            },
+            "faltas": {
+              "home": 12,
+              "away": 14
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": {
+              "home": 0.03,
+              "away": 0.48
+            },
+            "grandes_ocasiones": {
+              "home": 1,
+              "away": 1
+            },
+            "favorito_es_local": true,
+            "fuente_xg": "coordenadas"
+          },
+          "timestamp": "2026-12-18T20:43:04.724222+00:00"
         }
       ],
-      "resultado_final": null,
-      "actualizado_en": "2026-12-18T20:18:20.441020+00:00"
+      "resultado_final": {
+        "goles_home": 2,
+        "goles_away": 0
+      },
+      "actualizado_en": "2026-12-18T17:12:10.070946+00:00"
     },
     {
       "fixture_id": "401888363",
@@ -17482,50 +17906,8 @@
       "alertas_enviadas": [],
       "snapshots": [
         {
-          "minuto": "7'",
-          "xg_home": 0.03,
-          "xg_away": 0.0,
-          "goles_home": 0,
-          "goles_away": 0,
-          "stats": {
-            "posesion": {
-              "home": 54.5,
-              "away": 45.5
-            },
-            "tiros_totales": {
-              "home": 1,
-              "away": 0
-            },
-            "tiros_puerta": {
-              "home": 0,
-              "away": 0
-            },
-            "tiros_bloqueados": {
-              "home": 0,
-              "away": 0
-            },
-            "corners": {
-              "home": 0,
-              "away": 0
-            },
-            "faltas": {
-              "home": 0,
-              "away": 0
-            },
-            "tarjetas_rojas": {
-              "home": 0,
-              "away": 0
-            },
-            "xg_reciente": null,
-            "grandes_ocasiones": null,
-            "favorito_es_local": false,
-            "fuente_xg": "estimado"
-          },
-          "timestamp": "2026-12-18T19:52:42.664337+00:00"
-        },
-        {
-          "minuto": "16'",
-          "xg_home": 0.03,
+          "minuto": "27'",
+          "xg_home": 0.08,
           "xg_away": 0.03,
           "goles_home": 0,
           "goles_away": 0,
@@ -17535,7 +17917,7 @@
               "away": 47.7
             },
             "tiros_totales": {
-              "home": 1,
+              "home": 3,
               "away": 1
             },
             "tiros_puerta": {
@@ -17543,16 +17925,16 @@
               "away": 0
             },
             "tiros_bloqueados": {
-              "home": 0,
+              "home": 1,
               "away": 0
             },
             "corners": {
-              "home": 0,
+              "home": 1,
               "away": 1
             },
             "faltas": {
-              "home": 4,
-              "away": 1
+              "home": 6,
+              "away": 4
             },
             "tarjetas_rojas": {
               "home": 0,
@@ -17563,11 +17945,350 @@
             "favorito_es_local": false,
             "fuente_xg": "estimado"
           },
-          "timestamp": "2026-12-18T20:02:43.545130+00:00"
+          "timestamp": "2026-12-18T20:13:02.470940+00:00"
+        },
+        {
+          "minuto": "37'",
+          "xg_home": 0.24,
+          "xg_away": 0.08,
+          "goles_home": 0,
+          "goles_away": 0,
+          "stats": {
+            "posesion": {
+              "home": 52.9,
+              "away": 47.1
+            },
+            "tiros_totales": {
+              "home": 7,
+              "away": 3
+            },
+            "tiros_puerta": {
+              "home": 1,
+              "away": 0
+            },
+            "tiros_bloqueados": {
+              "home": 4,
+              "away": 1
+            },
+            "corners": {
+              "home": 2,
+              "away": 2
+            },
+            "faltas": {
+              "home": 8,
+              "away": 4
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": null,
+            "grandes_ocasiones": null,
+            "favorito_es_local": false,
+            "fuente_xg": "estimado"
+          },
+          "timestamp": "2026-12-18T20:23:03.753922+00:00"
+        },
+        {
+          "minuto": "45'+1'",
+          "xg_home": 0.27,
+          "xg_away": 0.12,
+          "goles_home": 1,
+          "goles_away": 0,
+          "stats": {
+            "posesion": {
+              "home": 45.5,
+              "away": 54.5
+            },
+            "tiros_totales": {
+              "home": 8,
+              "away": 5
+            },
+            "tiros_puerta": {
+              "home": 1,
+              "away": 0
+            },
+            "tiros_bloqueados": {
+              "home": 4,
+              "away": 3
+            },
+            "corners": {
+              "home": 2,
+              "away": 3
+            },
+            "faltas": {
+              "home": 11,
+              "away": 5
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": null,
+            "grandes_ocasiones": null,
+            "favorito_es_local": false,
+            "fuente_xg": "estimado"
+          },
+          "timestamp": "2026-12-18T20:33:04.317530+00:00"
+        },
+        {
+          "minuto": "45'+1'",
+          "xg_home": 0.27,
+          "xg_away": 0.12,
+          "goles_home": 1,
+          "goles_away": 0,
+          "stats": {
+            "posesion": {
+              "home": 46.0,
+              "away": 54.0
+            },
+            "tiros_totales": {
+              "home": 8,
+              "away": 5
+            },
+            "tiros_puerta": {
+              "home": 1,
+              "away": 0
+            },
+            "tiros_bloqueados": {
+              "home": 4,
+              "away": 3
+            },
+            "corners": {
+              "home": 2,
+              "away": 3
+            },
+            "faltas": {
+              "home": 11,
+              "away": 5
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": null,
+            "grandes_ocasiones": null,
+            "favorito_es_local": false,
+            "fuente_xg": "estimado"
+          },
+          "timestamp": "2026-12-18T20:43:04.881104+00:00"
+        },
+        {
+          "minuto": "49'",
+          "xg_home": 0.27,
+          "xg_away": 0.12,
+          "goles_home": 1,
+          "goles_away": 0,
+          "stats": {
+            "posesion": {
+              "home": 46.0,
+              "away": 54.0
+            },
+            "tiros_totales": {
+              "home": 8,
+              "away": 5
+            },
+            "tiros_puerta": {
+              "home": 1,
+              "away": 0
+            },
+            "tiros_bloqueados": {
+              "home": 4,
+              "away": 3
+            },
+            "corners": {
+              "home": 2,
+              "away": 3
+            },
+            "faltas": {
+              "home": 11,
+              "away": 5
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": null,
+            "grandes_ocasiones": null,
+            "favorito_es_local": false,
+            "fuente_xg": "estimado"
+          },
+          "timestamp": "2026-12-18T20:53:05.376985+00:00"
+        },
+        {
+          "minuto": "59'",
+          "xg_home": 0.33,
+          "xg_away": 0.12,
+          "goles_home": 1,
+          "goles_away": 0,
+          "stats": {
+            "posesion": {
+              "home": 47.6,
+              "away": 52.4
+            },
+            "tiros_totales": {
+              "home": 10,
+              "away": 5
+            },
+            "tiros_puerta": {
+              "home": 1,
+              "away": 0
+            },
+            "tiros_bloqueados": {
+              "home": 4,
+              "away": 3
+            },
+            "corners": {
+              "home": 3,
+              "away": 3
+            },
+            "faltas": {
+              "home": 13,
+              "away": 8
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": null,
+            "grandes_ocasiones": null,
+            "favorito_es_local": false,
+            "fuente_xg": "estimado"
+          },
+          "timestamp": "2026-12-18T21:03:06.481381+00:00"
+        },
+        {
+          "minuto": "69'",
+          "xg_home": 0.45,
+          "xg_away": 0.2,
+          "goles_home": 1,
+          "goles_away": 0,
+          "stats": {
+            "posesion": {
+              "home": 48.9,
+              "away": 51.1
+            },
+            "tiros_totales": {
+              "home": 12,
+              "away": 8
+            },
+            "tiros_puerta": {
+              "home": 2,
+              "away": 0
+            },
+            "tiros_bloqueados": {
+              "home": 5,
+              "away": 4
+            },
+            "corners": {
+              "home": 3,
+              "away": 3
+            },
+            "faltas": {
+              "home": 15,
+              "away": 11
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": null,
+            "grandes_ocasiones": null,
+            "favorito_es_local": false,
+            "fuente_xg": "estimado"
+          },
+          "timestamp": "2026-12-18T21:13:07.018482+00:00"
+        },
+        {
+          "minuto": "79'",
+          "xg_home": 0.5,
+          "xg_away": 0.2,
+          "goles_home": 1,
+          "goles_away": 0,
+          "stats": {
+            "posesion": {
+              "home": 47.7,
+              "away": 52.3
+            },
+            "tiros_totales": {
+              "home": 14,
+              "away": 8
+            },
+            "tiros_puerta": {
+              "home": 2,
+              "away": 0
+            },
+            "tiros_bloqueados": {
+              "home": 6,
+              "away": 4
+            },
+            "corners": {
+              "home": 3,
+              "away": 5
+            },
+            "faltas": {
+              "home": 16,
+              "away": 12
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": null,
+            "grandes_ocasiones": null,
+            "favorito_es_local": false,
+            "fuente_xg": "estimado"
+          },
+          "timestamp": "2026-12-18T21:23:07.426161+00:00"
+        },
+        {
+          "minuto": "89'",
+          "xg_home": 0.5,
+          "xg_away": 0.59,
+          "goles_home": 1,
+          "goles_away": 0,
+          "stats": {
+            "posesion": {
+              "home": 45.7,
+              "away": 54.3
+            },
+            "tiros_totales": {
+              "home": 14,
+              "away": 14
+            },
+            "tiros_puerta": {
+              "home": 2,
+              "away": 3
+            },
+            "tiros_bloqueados": {
+              "home": 6,
+              "away": 4
+            },
+            "corners": {
+              "home": 3,
+              "away": 8
+            },
+            "faltas": {
+              "home": 16,
+              "away": 13
+            },
+            "tarjetas_rojas": {
+              "home": 0,
+              "away": 0
+            },
+            "xg_reciente": null,
+            "grandes_ocasiones": null,
+            "favorito_es_local": false,
+            "fuente_xg": "estimado"
+          },
+          "timestamp": "2026-12-18T21:33:08.040365+00:00"
         }
       ],
-      "resultado_final": null,
-      "actualizado_en": "2026-12-18T20:18:20.441074+00:00"
+      "resultado_final": {
+        "goles_home": 1,
+        "goles_away": 0
+      },
+      "actualizado_en": "2026-12-18T17:12:10.070967+00:00"
     },
     {
       "fixture_id": "401938809",
