@@ -1,7 +1,7 @@
 {
-  "fecha": "2026-12-20",
-  "generado": "2026-12-20T23:00:07.385712+00:00",
-  "total": 596,
+  "fecha": "2026-12-21",
+  "generado": "2026-12-21T00:58:28.069710+00:00",
+  "total": 598,
   "partidos": [
     {
       "fixture_id": "401841315",
@@ -37027,7 +37027,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-20T23:00:07.385680+00:00"
+      "actualizado_en": "2026-12-21T00:58:28.069635+00:00"
     },
     {
       "fixture_id": "401882765",
@@ -37051,7 +37051,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-20T23:00:07.385687+00:00"
+      "actualizado_en": "2026-12-21T00:58:28.069653+00:00"
     },
     {
       "fixture_id": "401885360",
@@ -37075,7 +37075,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-20T23:00:07.385694+00:00"
+      "actualizado_en": "2026-12-21T00:58:28.069668+00:00"
     },
     {
       "fixture_id": "401885362",
@@ -37099,7 +37099,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-20T23:00:07.385701+00:00"
+      "actualizado_en": "2026-12-21T00:58:28.069680+00:00"
     },
     {
       "fixture_id": "401888220",
@@ -37123,7 +37123,53 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-20T23:00:07.385708+00:00"
+      "actualizado_en": "2026-12-21T00:58:28.069690+00:00"
+    },
+    {
+      "fixture_id": "401885363",
+      "fecha_utc": "2026-12-22T18:45Z",
+      "liga_slug": "por.1",
+      "liga": "Liga Portugal",
+      "liga_pais": "Portugal",
+      "local": "Braga",
+      "visitante": "Académico de Viseu",
+      "home_id": "2994",
+      "away_id": "21607",
+      "hora_utc": "18:45",
+      "favorito": "Braga",
+      "favorito_es_local": true,
+      "tipo_pronostico": "monitoreo_automatico",
+      "confianza": "",
+      "cuota_local": null,
+      "cuota_visitante": null,
+      "seleccionado_en": "2026-12-21T00:58:28.069696+00:00",
+      "version_seleccion": 4,
+      "alertas_enviadas": [],
+      "snapshots": [],
+      "resultado_final": null
+    },
+    {
+      "fixture_id": "401885358",
+      "fecha_utc": "2026-12-22T20:45Z",
+      "liga_slug": "por.1",
+      "liga": "Liga Portugal",
+      "liga_pais": "Portugal",
+      "local": "Sporting CP",
+      "visitante": "Estoril",
+      "home_id": "2250",
+      "away_id": "12216",
+      "hora_utc": "20:45",
+      "favorito": "Sporting CP",
+      "favorito_es_local": true,
+      "tipo_pronostico": "monitoreo_automatico",
+      "confianza": "",
+      "cuota_local": null,
+      "cuota_visitante": null,
+      "seleccionado_en": "2026-12-21T00:58:28.069703+00:00",
+      "version_seleccion": 4,
+      "alertas_enviadas": [],
+      "snapshots": [],
+      "resultado_final": null
     }
   ]
 }
