@@ -38232,29 +38232,11 @@
             "home": 0,
             "away": 1
           },
-          "goles_home_envio": 1,
-          "goles_away_envio": 2,
-          "enviada_en": "2026-12-21T21:23:33.332812+00:00",
+          "goles_home_envio": 0,
+          "goles_away_envio": 1,
+          "enviada_en": "2026-12-21T21:13:12.405897+00:00",
           "resuelta": true,
           "resultado": "acierto"
-        },
-        {
-          "tipo": "ampliacion",
-          "emoji": "🔵",
-          "minuto": "45'+3'",
-          "xg_home": 0.03,
-          "xg_away": 3.43,
-          "xg_diff_envio": 3.4,
-          "equipo_dominante": "away",
-          "grandes_ocasiones": {
-            "home": 0,
-            "away": 3
-          },
-          "goles_home_envio": 1,
-          "goles_away_envio": 3,
-          "enviada_en": "2026-12-21T21:43:35.789008+00:00",
-          "resuelta": true,
-          "resultado": "fallo_rival"
         }
       ],
       "snapshots": [
@@ -38791,7 +38773,7 @@
         "goles_home": 3,
         "goles_away": 4
       },
-      "actualizado_en": "2026-12-21T22:50:16.136092+00:00"
+      "actualizado_en": "2026-12-21T20:38:53.478544+00:00"
     },
     {
       "fixture_id": "401888220",
