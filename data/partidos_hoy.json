@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-21",
-  "generado": "2026-12-21T20:38:53.478568+00:00",
+  "generado": "2026-12-21T22:50:16.136157+00:00",
   "total": 598,
   "partidos": [
     {
@@ -37223,7 +37223,7 @@
         "goles_home": 0,
         "goles_away": 2
       },
-      "actualizado_en": "2026-12-21T18:22:35.528162+00:00"
+      "actualizado_en": "2026-12-21T22:50:16.136057+00:00"
     },
     {
       "fixture_id": "401882765",
@@ -37443,7 +37443,7 @@
         "goles_home": 2,
         "goles_away": 1
       },
-      "actualizado_en": "2026-12-21T18:22:35.528177+00:00"
+      "actualizado_en": "2026-12-21T22:50:16.136073+00:00"
     },
     {
       "fixture_id": "401885360",
@@ -38198,7 +38198,7 @@
         "goles_home": 2,
         "goles_away": 5
       },
-      "actualizado_en": "2026-12-21T09:53:22.022568+00:00"
+      "actualizado_en": "2026-12-21T22:50:16.136083+00:00"
     },
     {
       "fixture_id": "401885362",
@@ -38791,7 +38791,7 @@
         "goles_home": 3,
         "goles_away": 4
       },
-      "actualizado_en": "2026-12-21T18:22:35.528193+00:00"
+      "actualizado_en": "2026-12-21T22:50:16.136092+00:00"
     },
     {
       "fixture_id": "401888220",
@@ -39113,7 +39113,7 @@
         "goles_home": 0,
         "goles_away": 1
       },
-      "actualizado_en": "2026-12-21T09:53:22.022582+00:00"
+      "actualizado_en": "2026-12-21T22:50:16.136101+00:00"
     },
     {
       "fixture_id": "401885363",
@@ -39137,7 +39137,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-21T20:38:53.478558+00:00"
+      "actualizado_en": "2026-12-21T22:50:16.136140+00:00"
     },
     {
       "fixture_id": "401885358",
@@ -39161,7 +39161,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-21T20:38:53.478565+00:00"
+      "actualizado_en": "2026-12-21T22:50:16.136153+00:00"
     }
   ]
 }
