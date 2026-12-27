@@ -1,7 +1,7 @@
 {
-  "fecha": "2026-12-26",
-  "generado": "2026-12-26T23:18:46.426454+00:00",
-  "total": 26,
+  "fecha": "2026-12-27",
+  "generado": "2026-12-27T01:16:27.280412+00:00",
+  "total": 29,
   "partidos": [
     {
       "fixture_id": "401878737",
@@ -4132,7 +4132,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-26T23:18:46.426406+00:00"
+      "actualizado_en": "2026-12-27T01:16:27.280345+00:00"
     },
     {
       "fixture_id": "401879195",
@@ -4156,7 +4156,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-26T23:18:46.426412+00:00"
+      "actualizado_en": "2026-12-27T01:16:27.280356+00:00"
     },
     {
       "fixture_id": "401878735",
@@ -4180,7 +4180,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-26T23:18:46.426417+00:00"
+      "actualizado_en": "2026-12-27T01:16:27.280363+00:00"
     },
     {
       "fixture_id": "401885351",
@@ -4204,7 +4204,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-26T23:18:46.426423+00:00"
+      "actualizado_en": "2026-12-27T01:16:27.280370+00:00"
     },
     {
       "fixture_id": "401878901",
@@ -4228,7 +4228,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-26T23:18:46.426428+00:00"
+      "actualizado_en": "2026-12-27T01:16:27.280376+00:00"
     },
     {
       "fixture_id": "401878905",
@@ -4252,7 +4252,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-26T23:18:46.426432+00:00"
+      "actualizado_en": "2026-12-27T01:16:27.280382+00:00"
     },
     {
       "fixture_id": "401878904",
@@ -4276,7 +4276,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-26T23:18:46.426438+00:00"
+      "actualizado_en": "2026-12-27T01:16:27.280387+00:00"
     },
     {
       "fixture_id": "401878900",
@@ -4300,7 +4300,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-26T23:18:46.426444+00:00"
+      "actualizado_en": "2026-12-27T01:16:27.280393+00:00"
     },
     {
       "fixture_id": "401878299",
@@ -4324,7 +4324,76 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-26T23:18:46.426450+00:00"
+      "actualizado_en": "2026-12-27T01:16:27.280399+00:00"
+    },
+    {
+      "fixture_id": "401885354",
+      "fecha_utc": "2026-12-28T18:00Z",
+      "liga_slug": "por.1",
+      "liga": "Liga Portugal",
+      "liga_pais": "Portugal",
+      "local": "Maritimo",
+      "visitante": "Braga",
+      "home_id": "552",
+      "away_id": "2994",
+      "hora_utc": "18:00",
+      "favorito": "Braga",
+      "favorito_es_local": false,
+      "tipo_pronostico": "monitoreo_automatico",
+      "confianza": "",
+      "cuota_local": null,
+      "cuota_visitante": null,
+      "seleccionado_en": "2026-12-27T01:16:27.280402+00:00",
+      "version_seleccion": 4,
+      "alertas_enviadas": [],
+      "snapshots": [],
+      "resultado_final": null
+    },
+    {
+      "fixture_id": "401885355",
+      "fecha_utc": "2026-12-28T18:45Z",
+      "liga_slug": "por.1",
+      "liga": "Liga Portugal",
+      "liga_pais": "Portugal",
+      "local": "Gil Vicente",
+      "visitante": "Arouca",
+      "home_id": "3699",
+      "away_id": "15784",
+      "hora_utc": "18:45",
+      "favorito": "Gil Vicente",
+      "favorito_es_local": true,
+      "tipo_pronostico": "monitoreo_automatico",
+      "confianza": "",
+      "cuota_local": null,
+      "cuota_visitante": null,
+      "seleccionado_en": "2026-12-27T01:16:27.280405+00:00",
+      "version_seleccion": 4,
+      "alertas_enviadas": [],
+      "snapshots": [],
+      "resultado_final": null
+    },
+    {
+      "fixture_id": "401885352",
+      "fecha_utc": "2026-12-28T20:45Z",
+      "liga_slug": "por.1",
+      "liga": "Liga Portugal",
+      "liga_pais": "Portugal",
+      "local": "FC Porto",
+      "visitante": "C.D. Nacional",
+      "home_id": "437",
+      "away_id": "3472",
+      "hora_utc": "20:45",
+      "favorito": "FC Porto",
+      "favorito_es_local": true,
+      "tipo_pronostico": "monitoreo_automatico",
+      "confianza": "",
+      "cuota_local": null,
+      "cuota_visitante": null,
+      "seleccionado_en": "2026-12-27T01:16:27.280409+00:00",
+      "version_seleccion": 4,
+      "alertas_enviadas": [],
+      "snapshots": [],
+      "resultado_final": null
     }
   ]
 }
