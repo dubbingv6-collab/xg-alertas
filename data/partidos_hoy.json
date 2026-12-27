@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-27",
-  "generado": "2026-12-27T01:16:27.280412+00:00",
+  "generado": "2026-12-27T06:49:48.654008+00:00",
   "total": 29,
   "partidos": [
     {
@@ -4132,7 +4132,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-27T01:16:27.280345+00:00"
+      "actualizado_en": "2026-12-27T06:49:48.653932+00:00"
     },
     {
       "fixture_id": "401879195",
@@ -4156,7 +4156,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-27T01:16:27.280356+00:00"
+      "actualizado_en": "2026-12-27T06:49:48.653944+00:00"
     },
     {
       "fixture_id": "401878735",
@@ -4180,7 +4180,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-27T01:16:27.280363+00:00"
+      "actualizado_en": "2026-12-27T06:49:48.653952+00:00"
     },
     {
       "fixture_id": "401885351",
@@ -4204,7 +4204,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-27T01:16:27.280370+00:00"
+      "actualizado_en": "2026-12-27T06:49:48.653960+00:00"
     },
     {
       "fixture_id": "401878901",
@@ -4228,7 +4228,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-27T01:16:27.280376+00:00"
+      "actualizado_en": "2026-12-27T06:49:48.653967+00:00"
     },
     {
       "fixture_id": "401878905",
@@ -4252,7 +4252,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-27T01:16:27.280382+00:00"
+      "actualizado_en": "2026-12-27T06:49:48.653972+00:00"
     },
     {
       "fixture_id": "401878904",
@@ -4276,7 +4276,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-27T01:16:27.280387+00:00"
+      "actualizado_en": "2026-12-27T06:49:48.653977+00:00"
     },
     {
       "fixture_id": "401878900",
@@ -4300,7 +4300,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-27T01:16:27.280393+00:00"
+      "actualizado_en": "2026-12-27T06:49:48.653984+00:00"
     },
     {
       "fixture_id": "401878299",
@@ -4324,7 +4324,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-27T01:16:27.280399+00:00"
+      "actualizado_en": "2026-12-27T06:49:48.653990+00:00"
     },
     {
       "fixture_id": "401885354",
@@ -4347,7 +4347,8 @@
       "version_seleccion": 4,
       "alertas_enviadas": [],
       "snapshots": [],
-      "resultado_final": null
+      "resultado_final": null,
+      "actualizado_en": "2026-12-27T06:49:48.653995+00:00"
     },
     {
       "fixture_id": "401885355",
@@ -4370,7 +4371,8 @@
       "version_seleccion": 4,
       "alertas_enviadas": [],
       "snapshots": [],
-      "resultado_final": null
+      "resultado_final": null,
+      "actualizado_en": "2026-12-27T06:49:48.654000+00:00"
     },
     {
       "fixture_id": "401885352",
@@ -4393,7 +4395,8 @@
       "version_seleccion": 4,
       "alertas_enviadas": [],
       "snapshots": [],
-      "resultado_final": null
+      "resultado_final": null,
+      "actualizado_en": "2026-12-27T06:49:48.654005+00:00"
     }
   ]
 }
