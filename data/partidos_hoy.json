@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-30",
-  "generado": "2026-12-30T18:54:50.307604+00:00",
+  "generado": "2026-12-30T21:47:15.107169+00:00",
   "total": 48,
   "partidos": [
     {
@@ -9150,7 +9150,7 @@
         }
       ],
       "resultado_final": null,
-      "actualizado_en": "2026-12-30T18:54:50.307458+00:00"
+      "actualizado_en": "2026-12-30T21:47:15.107057+00:00"
     },
     {
       "fixture_id": "401879193",
@@ -9223,7 +9223,7 @@
         }
       ],
       "resultado_final": null,
-      "actualizado_en": "2026-12-30T18:54:50.307476+00:00"
+      "actualizado_en": "2026-12-30T21:47:15.107071+00:00"
     },
     {
       "fixture_id": "401879191",
@@ -9290,7 +9290,7 @@
         }
       ],
       "resultado_final": null,
-      "actualizado_en": "2026-12-30T18:54:50.307489+00:00"
+      "actualizado_en": "2026-12-30T21:47:15.107081+00:00"
     },
     {
       "fixture_id": "401879188",
@@ -9363,7 +9363,7 @@
         }
       ],
       "resultado_final": null,
-      "actualizado_en": "2026-12-30T18:54:50.307499+00:00"
+      "actualizado_en": "2026-12-30T21:47:15.107090+00:00"
     },
     {
       "fixture_id": "401879187",
@@ -9436,7 +9436,7 @@
         }
       ],
       "resultado_final": null,
-      "actualizado_en": "2026-12-30T18:54:50.307509+00:00"
+      "actualizado_en": "2026-12-30T21:47:15.107098+00:00"
     },
     {
       "fixture_id": "401879194",
@@ -9449,8 +9449,8 @@
       "home_id": "362",
       "away_id": "364",
       "hora_utc": "20:15",
-      "favorito": "Aston Villa",
-      "favorito_es_local": true,
+      "favorito": "Liverpool",
+      "favorito_es_local": false,
       "tipo_pronostico": "monitoreo_automatico",
       "confianza": "",
       "cuota_local": null,
@@ -9460,7 +9460,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-30T18:54:50.307519+00:00"
+      "actualizado_en": "2026-12-30T21:47:15.107107+00:00"
     },
     {
       "fixture_id": "401879189",
@@ -9484,7 +9484,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-30T18:54:50.307529+00:00"
+      "actualizado_en": "2026-12-30T21:47:15.107114+00:00"
     },
     {
       "fixture_id": "401885356",
@@ -9508,7 +9508,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-30T18:54:50.307539+00:00"
+      "actualizado_en": "2026-12-30T21:47:15.107121+00:00"
     },
     {
       "fixture_id": "401878296",
@@ -9532,7 +9532,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-30T18:54:50.307550+00:00"
+      "actualizado_en": "2026-12-30T21:47:15.107129+00:00"
     },
     {
       "fixture_id": "401878295",
@@ -9556,7 +9556,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-30T18:54:50.307559+00:00"
+      "actualizado_en": "2026-12-30T21:47:15.107136+00:00"
     },
     {
       "fixture_id": "401878294",
@@ -9580,7 +9580,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-30T18:54:50.307570+00:00"
+      "actualizado_en": "2026-12-30T21:47:15.107143+00:00"
     },
     {
       "fixture_id": "401878293",
@@ -9604,7 +9604,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-30T18:54:50.307580+00:00"
+      "actualizado_en": "2026-12-30T21:47:15.107150+00:00"
     },
     {
       "fixture_id": "401878292",
@@ -9628,7 +9628,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-30T18:54:50.307590+00:00"
+      "actualizado_en": "2026-12-30T21:47:15.107157+00:00"
     },
     {
       "fixture_id": "401878291",
@@ -9652,7 +9652,7 @@
       "alertas_enviadas": [],
       "snapshots": [],
       "resultado_final": null,
-      "actualizado_en": "2026-12-30T18:54:50.307599+00:00"
+      "actualizado_en": "2026-12-30T21:47:15.107164+00:00"
     }
   ]
 }
