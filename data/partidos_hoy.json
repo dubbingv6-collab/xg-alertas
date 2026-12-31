@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-31",
-  "generado": "2026-12-31T00:49:38.545934+00:00",
+  "generado": "2026-12-31T02:17:27.634687+00:00",
   "total": 49,
   "partidos": [
     {
@@ -13181,7 +13181,8 @@
       "version_seleccion": 4,
       "alertas_enviadas": [],
       "snapshots": [],
-      "resultado_final": null
+      "resultado_final": null,
+      "actualizado_en": "2026-12-31T02:17:27.634681+00:00"
     }
   ]
 }
