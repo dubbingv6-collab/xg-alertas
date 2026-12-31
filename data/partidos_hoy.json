@@ -1,7 +1,7 @@
 {
-  "fecha": "2026-12-30",
-  "generado": "2026-12-30T21:47:15.107169+00:00",
-  "total": 48,
+  "fecha": "2026-12-31",
+  "generado": "2026-12-31T00:49:38.545934+00:00",
+  "total": 49,
   "partidos": [
     {
       "fixture_id": "401878737",
@@ -13159,6 +13159,29 @@
         "goles_away": 0
       },
       "actualizado_en": "2026-12-30T16:41:37.415606+00:00"
+    },
+    {
+      "fixture_id": "401879182",
+      "fecha_utc": "2027-01-01T20:00Z",
+      "liga_slug": "eng.1",
+      "liga": "Premier League",
+      "liga_pais": "England",
+      "local": "Leeds United",
+      "visitante": "Everton",
+      "home_id": "357",
+      "away_id": "368",
+      "hora_utc": "20:00",
+      "favorito": "Leeds United",
+      "favorito_es_local": true,
+      "tipo_pronostico": "monitoreo_automatico",
+      "confianza": "",
+      "cuota_local": null,
+      "cuota_visitante": null,
+      "seleccionado_en": "2026-12-31T00:49:38.545915+00:00",
+      "version_seleccion": 4,
+      "alertas_enviadas": [],
+      "snapshots": [],
+      "resultado_final": null
     }
   ]
 }
